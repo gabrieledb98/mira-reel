@@ -80,6 +80,9 @@ Si comunica il giudizio commerciale e il processo su misura, non l'informazione 
 - Il meccanismo, quando compare, è sempre quello della sezione 1.
 - Notizie e trend solo se agganciano P1/P2 (i vecchi 05 ORO, 06 Meta AI, 07 voucher sono il caso da non ripetere).
 - Template, ritmo e durata: quelli dei reel già nel repo, finché Gabriele non decide diversamente.
+- **Stile grafico (scelto da Gabriele, stile C "Scenetta")**: personaggi piatti e ricorrenti (titolare, commerciale) dentro scene vere (ufficio, macchina), poi card grandi del meccanismo su fondo navy con griglia. Stessi personaggi in ogni video: sono la firma dell'account.
+- **Camera viva**: scene su più piani di profondità (sfondo, personaggio, primo piano sfocato) con parallasse; zoom in e out, panoramiche destra/sinistra, swish rapidi con scia di movimento tra una scena e l'altra, card del meccanismo in leggera rotazione 3D. Titolo e sottotitoli restano fermi sopra la camera, con una sfumatura scura dietro i sottotitoli.
+- Lo swish è visivo: il suono resta morbido e basso sotto la voce (vedi Tecnica comune).
 - CTA: massimo 2 CTA in qualsiasi finestra di 5 video consecutivi (confermato da Gabriele).
 
 ### Metriche
