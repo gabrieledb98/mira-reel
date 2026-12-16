@@ -1,12 +1,32 @@
 # CLAUDE.md — mira-reel
 
-Regole permanenti per montaggio, script e controllo qualità dei reel di Gabriele Di Blasi (@gabrielediblasi_digital) e dei video MIRA Consulting.
+Regole permanenti per script, montaggio e controllo qualità dei reel. Ogni sessione che lavora in questo repo le applica senza chiedere conferma. Se una richiesta contraddice una regola, segnala il conflitto prima di procedere.
 
-Ogni sessione che lavora in questo repo applica queste regole senza chiedere conferma. Se una richiesta contraddice una regola, segnala il conflitto prima di procedere.
+## 0. Due linee separate: prima di tutto, quale delle due
 
-## 1. Meccanismo concreto MIRA da mostrare nei video
+| | **Linea A — Mira Consulting** | **Linea B — Personal brand Gabriele** |
+|---|---|---|
+| Account | @miraconsulting.it | @gabrielediblasi_digital |
+| Formato | Scenette animate AI. Nessuna faccia di Gabriele. | Talking head registrati da Gabriele. |
+| Metafore | Ammesse, se agganciano il dolore presto e filtrano pubblico B2B. | Vietate: solo scene commerciali reali. |
+| Obiettivo | Viralità e interazione. | Autorità e divulgazione, demo del meccanismo Mira. |
+| Metriche | Reach, commenti, condivisioni, visite profilo. | Salvataggi, commenti qualificati, visite profilo, DM. |
 
-Il meccanismo è uno solo, sempre uguale. Non inventarne varianti.
+- Prompt, regole e metriche delle due linee **non si mescolano**. Le regole della sezione 2 valgono solo per la A, quelle della sezione 3 solo per la B.
+- Se una richiesta non dice a quale linea appartiene, chiedilo prima di scrivere o montare.
+- Le metriche di una linea non si confrontano mai con quelle dell'altra.
+- Questo repo è il trasporto verso GHL dei video della **linea A**. Per la linea B il punto di caricamento è da confermare con Gabriele.
+
+## 1. Comune alle due linee
+
+### Pubblico e dolori
+
+- Pubblico: titolari e responsabili commerciali di aziende B2B che vendono a preventivo, con commerciali o agenti sul campo.
+- Dolore P1: il titolare non sa a che punto sono le trattative, perché nessuno aggiorna CRM o Excel.
+- Dolore P2: preventivi e richieste restano senza seguito.
+- Il commerciale non è mai il colpevole: il problema è il sistema, non la persona. Anche i commerciali sono pubblico.
+
+### Meccanismo MIRA (uno solo, mai varianti)
 
 1. Il commerciale finisce l'appuntamento con il cliente.
 2. Invece di aprire il CRM, manda un **vocale WhatsApp** raccontando com'è andata.
@@ -16,169 +36,116 @@ Il meccanismo è uno solo, sempre uguale. Non inventarne varianti.
 6. Se una trattativa resta ferma, **avvisa il commerciale o il titolare** prima che il preventivo si raffreddi.
 7. Il follow-up diretto al cliente parte solo se il processo concordato con l'azienda lo prevede. In alternativa il sistema avvisa il commerciale, che scrive di persona. La scelta dipende dal processo, mai da una soglia fissa comunicata in video.
 
-### Prima / dopo da mostrare a schermo
-
-Ogni demo mostra la sequenza in quest'ordine, con grafiche grandi e leggibili:
-
-- **Vocale** — il telefono, il vocale in invio.
-- **Scheda aggiornata** — cliente, bisogno, budget, prossima azione.
-- **Agenda / task** — il follow-up già fissato con data.
-- **Alert** — l'avviso quando una trattativa è ferma.
-
-Niente schermate reali con testo minuscolo. Card sintetiche, una informazione per card.
-
-### Rotazione della demo (per non fare sempre la stessa demo)
-
-- **Demo completa** (tutti e 4 i passaggi): solo nei video con CTA, quindi al massimo 2 su 5.
-- **Negli altri video** si mostra solo il passaggio che risolve la scena, a rotazione:
-  - P1 (titolare al buio) → **Scheda aggiornata**: il titolare la apre senza chiamare nessuno.
-  - P2 (preventivo fermo) → **Alert** o **Agenda**: il follow-up ha già un nome e una data.
-  - Commerciale in macchina → **Vocale**: un vocale appena uscito dal cliente, invece della sessione di CRM la sera.
-- **Si alterna il punto di vista**: un video dalla parte del commerciale, quello dopo dalla parte del titolare.
-- Nello stesso blocco di 5 non si apre due volte con lo stesso passaggio.
-- Chi ha visto più video deve vedere ogni volta una situazione nuova, con lo stesso meccanismo sotto.
-
-### Formulazione di riferimento
+Sequenza a schermo, quando si mostra: **Vocale → Scheda aggiornata → Agenda/task → Alert**. Card sintetiche, una informazione per card, niente schermate reali con testo minuscolo.
 
 > Il commerciale non deve aggiornare il CRM. Deve vendere. Finito l'appuntamento manda un vocale: scheda, agenda e follow-up si aggiornano da soli.
 
-Il vantaggio da comunicare è il giudizio commerciale e il processo su misura, non l'informazione tecnica o il setup replicabile. Ai clienti non si nominano gli strumenti sottostanti.
+Si comunica il giudizio commerciale e il processo su misura, non l'informazione tecnica o il setup replicabile. Non si nominano gli strumenti sottostanti.
 
-## 2. Regole di contenuto e script
+### Regole che valgono sempre
 
-### Pubblico e dolori
-
-- Pubblico: titolari e responsabili commerciali di aziende B2B che vendono a preventivo, con commerciali o agenti sul campo.
-- Dolore P1: il titolare non sa a che punto sono le trattative, perché nessuno aggiorna CRM o Excel.
-- Dolore P2: preventivi e richieste restano senza seguito.
-- Ogni video parte da una scena commerciale reale: commerciale in macchina, preventivo fermo, cliente in silenzio, CRM vuoto. Mai da una metafora.
-
-### Struttura dello script
-
-- Durata target: **55–75 secondi**. Quattro frasi slogan non sono uno script.
-- Struttura obbligatoria: **scena reale → tensione → meccanismo → autorità → principio → domanda diagnostica**.
-  - Scena: un momento concreto e riconoscibile, con dettaglio (chi, dove, cosa succede).
-  - Tensione: cosa si sta perdendo in quel momento.
-  - Meccanismo: come funziona il processo MIRA in quel caso, passo per passo.
-  - Autorità: evidenza dalle call e dal lavoro sul campo, senza statistiche inventate.
-  - Principio: una frase che il titolare si porta via e può ripetere.
-  - Chiusura: domanda diagnostica che fa ragionare l'imprenditore sulla propria azienda.
-- **Hook controintuitivo**: ogni apertura ribalta una credenza ("Il CRM è vuoto e non è colpa dei commerciali", "L'offerta richiede un mese. Il silenzio no."). Se l'hook è solo descrittivo, si riscrive.
-- Script completi, divisi in macro blocchi con pause in cui Gabriele guarda e riformula.
-- Azioni fisiche esplicitate in ogni blocco (es. "solleva il telefono come per mandare un vocale", "telefono giù, dito verso camera"). Niente codici o beat astratti.
-- Vincolo di produzione non negoziabile: girato con Osmo alla scrivania, solo il telefono in mano, schermi non visibili, niente azioni al computer o split screen da scrivania.
-
-### Regole editoriali
-
-- Divulgazione e autorità al centro: **massimo 2 CTA in qualsiasi finestra di 5 video consecutivi** (regola rolling, non a blocchi). Prima di assegnare una CTA si controllano i 4 video prima e i 4 dopo.
-- Formati:
-  - **POV obiezione**: almeno un video per blocco dal punto di vista di chi obietta (commerciale plurimandatario che teme il controllo, titolare che teme di buttare soldi), poi si smonta.
-  - **Lista salvabile**: al massimo una ogni 5 video (es. "3 segnali che una trattativa si sta raffreddando"). Non è il formato di default.
-  - **Demo split prima/dopo** nei video con CTA: a sinistra il caos (Excel, chat, memoria), a destra la scheda aggiornata dal vocale. Lo split è una grafica fatta in montaggio, non uno split screen girato alla scrivania.
-- Offerte complesse: tempi lunghi di preparazione (settimane o mesi) sono normali e vanno detti. Esempio di titolo: "L'offerta richiede un mese. Il silenzio no." Il problema non è quanto ci vuole a mandare l'offerta, è **il silenzio durante l'attesa**: nessun aggiornamento, nessun follow-up mentre il cliente aspetta. Mai impostare un video sulla lentezza dell'offerta come colpa.
-- Niente analogie generiche ("hai mai…" treno, idraulico, ristorante). Attirano pubblico sbagliato e non convertono.
+- Niente promesse numeriche non dimostrate, niente statistiche inventate, niente hype. Un numero dentro la scena va bene come dettaglio ("11 preventivi inviati a ottobre"); una promessa di risultato no ("+30% di chiusure").
 - Niente keyword bait generico (commenta MARCO / TAXI / PANE).
-- Niente promesse numeriche non dimostrate, niente statistiche inventate, niente hype.
 - Non parlare male dei competitor.
-- Caption breve: scena, meccanismo, domanda. Hashtag pochi e pertinenti.
-- Successo misurato su salvataggi, condivisioni, commenti qualificati, visite profilo e DM. Le views da sole non contano.
-- Se un video non può generare commenti da titolari o commerciali, salvataggi o visite profilo qualificate, non si pubblica.
+- Niente finti casi cliente ("un nostro cliente…" solo se è vero).
+- Offerte complesse: i tempi lunghi di preparazione (settimane o mesi) sono normali. Il problema è **il silenzio durante l'attesa**, mai la lentezza dell'offerta come colpa.
+- **Fatti dalle call**: numeri e frasi presi dai riepiloghi Fathom si verificano sulla trascrizione intera prima di essere usati. Se non sono confermati si tolgono o si ammorbidiscono. L'autorità è sempre anonima ("in una call, un'azienda con…").
+- Caption breve, hashtag pochi e pertinenti.
 
-## 3. Regole di montaggio
+### Tecnica comune
 
-### Firma visiva
+- Export **1080×1920**, sotto 100 MB. Mai 1440×2560.
+- Sottotitoli grandi, dentro la **safe zone Instagram**, una keyword arancione `#FF5E1A` per riga, il resto bianco.
+- Suoni ed effetti **molto più bassi della voce**; niente whoosh forti, niente pop continui.
+- Una sola variante finale per video.
 
-- **Bande nere volute**: sono la firma del personal brand, non un difetto da correggere.
-- Alternanza: bande nere nelle sezioni centrali, **full screen su hook e chiusura** per dare impatto nei momenti chiave.
-- Fondo coerente in tutti i video: navy `#002E5C` / nero pulito, arancione `#FF5E1A`, verde `#00B67A` solo per elementi positivi.
-- Font: **Poppins**. Stesso stile grafico in ogni video, non cambiare template a rotazione.
-- Faccia protagonista: mai ridotta a striscia illeggibile tra le bande.
+### Flusso di lavoro
 
-### Ritmo e struttura del montaggio
+- **Approvazione script**: ogni script va su un artifact Design come storyboard 9:16 con testo, azioni o scene, caption e CTA sì/no. Titolo "Mira NN · titolo" per la linea A, "Gabriele NN · titolo" per la linea B. Gabriele commenta sul frame o sulla frase; con il commento "OK" lo script è approvato. Senza OK non si produce.
+- **GHL**: Claude carica MP4 e cover su `main` (GitHub Pages) e GHL li importa. **L'import è solo trasporto di file, non pubblicazione automatica.** Ordine: QC superato → caption e hashtag pronti in chat → Gabriele pubblica dall'app attivando Trial. L'ultimo tap è di Gabriele.
+- **Repo pubblico**: qui ci vanno solo video, cover e regole generiche. Niente nomi di clienti o prospect, note di consegna, dati o frasi delle call. Le note di consegna (hook, angolo, CTA sì/no, modifiche) vanno in chat.
+- Ogni feedback di Gabriele diventa regola permanente nella sezione della linea giusta.
+- I trial si giudicano contro altri trial, non contro i reel normali, e sempre dentro la stessa linea.
 
-- **Hook nei primi 3 secondi**: frase parlata con posta in gioco + testo grande a schermo, diverso dal sottotitolo.
-- **Demo o prova entro 7 secondi** quando il video la prevede (vocale → scheda → agenda → alert).
-- Tagliare le pause sopra 0,35 secondi.
-- Durata finale coerente con lo script: 55–75 secondi.
-- Chiusura: domanda diagnostica a schermo **da quando Gabriele la pronuncia fino all'ultimo fotogramma, minimo 3 secondi**. A schermo al massimo 15 parole: se la domanda parlata è più lunga, a schermo va la versione corta.
-- Grafiche poche e grandi. Niente schermate con testo minuscolo.
+## 2. Linea A — Mira Consulting · scenette AI
 
-### Sottotitoli
+### Formato e metafora
 
-- Grandi e leggibili da telefono.
-- Dentro la **safe zone Instagram**: mai coperti da caption, pulsanti o barra inferiore.
-- Una keyword arancione per riga, il resto bianco.
+- Scenette animate AI, formato leggero e riconoscibile, stessi dolori P1/P2.
+- **Le metafore sono ammesse.** La metafora deve:
+  1. agganciare P1 o P2 **entro i primi 3 secondi**: si capisce subito che parla di trattative, preventivi o commerciali;
+  2. **filtrare pubblico B2B**: almeno un elemento che un titolare B2B riconosce (preventivo, commerciale, CRM, pipeline, cliente azienda) nell'hook, a schermo o nel parlato;
+  3. chiudere riportando il dolore nell'azienda di chi guarda.
+- Una metafora che piace a chiunque ma non fa pensare a un titolare B2B non si pubblica: porta reach dal pubblico sbagliato.
+- Il meccanismo, quando compare, è sempre quello della sezione 1.
+- Notizie e trend solo se agganciano P1/P2 (i vecchi 05 ORO, 06 Meta AI, 07 voucher sono il caso da non ripetere).
+- Template, ritmo e durata: quelli dei reel già nel repo, finché Gabriele non decide diversamente.
+- CTA: finché Gabriele non definisce una regola propria della linea A, massimo 2 CTA in qualsiasi finestra di 5 video consecutivi.
 
-### Audio
+### Metriche
 
-- Suoni ed effetti **molto più bassi della voce**: devono sostenere, non coprire.
-- Niente whoosh forti, niente pop continui.
-- Voce sempre in primo piano, pulita e intelligibile.
-
-### Export e consegna
-
-Per ogni video, consegna il pacchetto completo. Nomi chiari, numerazione progressiva, slug che dice di cosa parla il video:
-
-- `video/NN-slug.mp4` — **1080×1920**, file leggero (sotto 100 MB). Mai 1440×2560. Esempio: `video/08-preventivo-fermo-9-giorni.mp4`.
-- `cover/NN-slug.jpg` — fotogramma del video (senza sottotitoli né barra), scelto perché rende l'idea del video, con il soggetto nella zona visibile della griglia 3:4 (y 240–1680). Si genera con `kit/cover.js`.
-  - **Test A/B in corso**: video dispari con fotogramma pulito, video pari con titolo breve di 3–5 parole in stile bande nere (Poppins, arancione/bianco). A fine test decidono le visite al profilo e i follow da reel, non il gusto.
-- **Note** (hook, angolo, CTA sì/no, demo mostrata, modifiche rispetto al girato): nel messaggio di consegna in chat, **non nel repo**, perché il repo è pubblico.
-
-Una sola variante finale per video: niente quattro versioni quasi identiche da pubblicare come trial separati.
-
-## 4. Checklist QC prima della consegna
-
-Verifica ogni punto sul file esportato, non sul progetto. Se un punto fallisce, correggi e riesporta prima di consegnare.
-
-### Contenuto
-
-- [ ] Hook con posta in gioco entro i primi 3 secondi, testo a schermo diverso dal sottotitolo.
-- [ ] Scena commerciale reale, nessuna analogia generica.
-- [ ] Meccanismo MIRA corretto: demo completa (vocale → scheda → agenda/task → alert) solo se il video ha CTA; altrimenti il singolo passaggio previsto dalla rotazione.
-- [ ] Durata 55–75 secondi, sostanza reale e non quattro slogan.
-- [ ] Domanda diagnostica a schermo fino alla fine, minimo 3 secondi, massimo 15 parole.
-- [ ] CTA solo se il video rientra nei 2 su 5 consentiti; nessuna promessa numerica non dimostrata.
-- [ ] Se si parla di tempi dell'offerta: il problema è il follow-up durante l'attesa, non la durata della preparazione.
-
-### Immagine
-
-- [ ] Bande nere presenti come firma, full screen su hook e chiusura.
-- [ ] Faccia protagonista e leggibile in ogni sezione.
-- [ ] Fondo navy/nero, arancione `#FF5E1A`, Poppins, stile coerente con gli altri video.
-- [ ] Grafiche grandi, una informazione per card, nessun testo minuscolo.
-- [ ] Sottotitoli grandi, in safe zone, una keyword arancione per riga.
-- [ ] Demo o prova entro 7 secondi, se prevista.
-
-### Audio
-
-- [ ] Voce in primo piano dall'inizio alla fine.
-- [ ] Effetti sonori bassi, nessun whoosh forte o pop continuo che copre la voce.
-- [ ] Pause sopra 0,35 secondi tagliate.
+- Si giudica su **reach, commenti, condivisioni e visite profilo**.
+- Reach alta senza commenti né visite al profilo = la metafora non filtra: si corregge l'hook, non si scala.
 
 ### File
 
-- [ ] `video/NN-slug.mp4` 1080×1920, sotto 100 MB.
-- [ ] `cover/NN-slug.jpg`: fotogramma pulito che rende l'idea del video, soggetto nella zona 3:4.
-- [ ] Note in chat: hook, angolo, CTA sì/no, demo mostrata, modifiche rispetto al girato.
-- [ ] Una sola variante finale consegnata.
+- `video/NN-slug.mp4` e `cover/NN-slug.jpg`, numerazione progressiva, slug che dice di cosa parla il video.
+- Cover: fotogramma pulito (senza sottotitoli né barra) che rende l'idea del video, soggetto nella zona 3:4 della griglia (y 240–1680), generato con `kit/cover.js`.
 
-## 5. Regole di lavoro
+## 3. Linea B — Personal brand Gabriele · talking head
 
-- Ogni feedback di Gabriele sui contenuti diventa regola permanente: aggiorna questo file quando arriva un feedback nuovo.
-- Non riscrivere né parafrasare le frasi di Gabriele negli script: correggi solo refusi da dettatura e, al massimo, titoli o singole parole.
-- **Approvazione script**: ogni script va su un artifact Design (titolo "Reel MIRA NN · titolo") come storyboard 9:16 con il parlato, le azioni, la caption e la CTA sì/no. Gabriele commenta sul frame o sulla frase. Con il commento "OK" lo script è approvato; senza OK non si registra e non si monta.
-- Il montaggio resta montaggio. Claude carica MP4 e cover in questo repo (GitHub Pages, branch `main`) e da lì GHL li importa. **L'import in GHL è solo trasporto di file, non pubblicazione automatica.** Ordine: controllo qualità superato → caption e hashtag pronti in chat → Gabriele pubblica dall'app attivando Trial. L'ultimo tap è di Gabriele.
-- **Repo pubblico**: qui dentro ci vanno solo video, cover e regole generiche. Niente nomi di clienti o prospect, note di consegna, dati o frasi delle call, riferimenti riconoscibili.
-- **Fatti dalle call**: numeri e frasi presi dai riepiloghi Fathom si verificano sulla trascrizione intera prima di diventare hook o autorità. Se non sono confermati si tolgono o si ammorbidiscono. In video l'autorità è sempre anonima ("in una call, un'azienda con…").
-- I trial si giudicano contro altri trial, non contro i reel normali.
+### Contenuto
 
-## 6. Integrazioni (aggiunte il 16/12/2026)
-
-- Il commerciale non è mai il colpevole: il problema è il sistema, non la persona. Anche i commerciali sono pubblico e devono potersi riconoscere e commentare.
-- Le scene sono ricostruzioni realistiche: non presentarle come casi cliente se non lo sono (niente "un nostro cliente…" inventato).
-- Un numero dentro la scena va bene come dettaglio ("11 preventivi inviati a ottobre"); una promessa di risultato no ("+30% di chiusure").
+- Ogni video parte da una **scena commerciale reale**: commerciale in macchina, preventivo fermo, cliente in silenzio, CRM vuoto. **Mai da una metafora**; niente analogie generiche ("hai mai…" treno, idraulico, ristorante).
+- Le scene sono ricostruzioni realistiche raccontate da Gabriele.
+- Durata **55–75 secondi**. Quattro frasi slogan non sono uno script.
+- Struttura: **scena reale → tensione → meccanismo → autorità → principio → domanda diagnostica**.
+- **Hook controintuitivo**: ogni apertura ribalta una credenza ("Il CRM è vuoto e non è colpa dei commerciali"). Se è solo descrittivo, si riscrive.
 - La domanda diagnostica si risponde con un dato o un nome dell'azienda di chi guarda, non con sì/no.
-  Esempio: "Dei preventivi che hai mandato il mese scorso, quanti sapresti dire adesso a chi tocca la prossima mossa, senza chiamare nessuno?"
-- Commento qualificato = commento di un titolare o commerciale, verificato dal profilo. Visita profilo qualificata = seguita da follow o DM.
-- Le metriche si giudicano a blocchi di 5 video confrontati con il blocco precedente, non sul singolo video. Gate dopo il blocco 1: trial contro trial. Salvataggi e condivisioni dicono quali dolori ripetere; i commenti qualificati dicono se la mira è giusta; visite al profilo e follow decidono sulla cover; DM e richieste decidono quante CTA e di che tipo. Le views fanno solo da contesto. Tante views ma senza salvataggi né commenti qualificati = si corregge formato o hook, non si scala.
-- Niente notizie o trend di marketing fuori pubblico (come i vecchi 05 ORO, 06 Meta AI, 07 voucher).
+- Script in macro blocchi con pause in cui Gabriele guarda e riformula, azioni fisiche esplicite in ogni blocco.
+- Non riscrivere né parafrasare le frasi di Gabriele: solo refusi da dettatura e, al massimo, titoli o singole parole.
+- Vincolo di produzione: girato con Osmo alla scrivania, solo il telefono in mano, schermi non visibili, niente azioni al computer né split screen girati alla scrivania.
+
+### Regole editoriali
+
+- **Massimo 2 CTA in qualsiasi finestra di 5 video consecutivi** (rolling).
+- Formati: almeno un **POV obiezione** per blocco; al massimo una **lista salvabile** ogni 5 video; **demo split prima/dopo** (grafica in montaggio) nei video con CTA.
+- **Rotazione demo**: demo completa solo nei video con CTA. Negli altri un solo passaggio (P1 → Scheda; P2 → Alert o Agenda; commerciale in macchina → Vocale). Punto di vista alternato tra commerciale e titolare; nello stesso blocco di 5 non si ripete il passaggio.
+- Se un video non può generare commenti da titolari o commerciali, salvataggi o visite profilo qualificate, non si pubblica.
+
+### Montaggio
+
+- **Bande nere volute** (firma del personal brand), **full screen su hook e chiusura**. Faccia protagonista, mai ridotta a striscia.
+- Fondo navy `#002E5C` / nero, arancione `#FF5E1A`, verde `#00B67A` solo per elementi positivi, font **Poppins**, stesso template sempre.
+- Hook nei primi 3 secondi con testo grande diverso dal sottotitolo; demo o prova (anche un flash della card) entro 7 secondi.
+- Pause sopra 0,35 s tagliate. Voce sempre in primo piano.
+- Domanda diagnostica a schermo da quando Gabriele la pronuncia fino all'ultimo fotogramma, minimo 3 s, massimo 15 parole.
+- Cover: test A/B, video dispari con fotogramma pulito e video pari con titolo di 3–5 parole in stile bande nere. Decidono visite al profilo e follow da reel.
+
+### Metriche
+
+- Si giudica su **salvataggi, commenti qualificati, visite profilo e DM**. Le views fanno solo da contesto.
+- Commento qualificato = di un titolare o commerciale, verificato dal profilo. Visita profilo qualificata = seguita da follow o DM.
+- Si giudica a blocchi di 5 video confrontati con il blocco precedente. Tante views senza salvataggi né commenti qualificati = si corregge formato o hook, non si scala.
+
+## 4. Checklist QC prima della consegna (sul file esportato)
+
+**Sempre**
+- [ ] Linea giusta (A o B) e regole di quella linea applicate.
+- [ ] 1080×1920, sotto 100 MB, una sola variante.
+- [ ] Sottotitoli grandi, in safe zone, una keyword arancione per riga.
+- [ ] Effetti bassi sotto la voce.
+- [ ] Nessuna promessa numerica, nessun keyword bait, nessun competitor nominato.
+- [ ] Script approvato con "OK" sull'artifact.
+
+**Linea A**
+- [ ] Il dolore P1/P2 è chiaro entro 3 secondi, con un elemento B2B riconoscibile.
+- [ ] La chiusura riporta il dolore nell'azienda di chi guarda.
+- [ ] `video/NN-slug.mp4` e `cover/NN-slug.jpg` con fotogramma pulito.
+
+**Linea B**
+- [ ] Scena reale, hook controintuitivo, 55–75 s, struttura completa.
+- [ ] Bande nere con full screen su hook e chiusura, faccia leggibile.
+- [ ] Demo secondo rotazione; CTA solo dentro il limite rolling.
+- [ ] Domanda a schermo fino alla fine, minimo 3 s, massimo 15 parole.
+- [ ] Pause sopra 0,35 s tagliate.
