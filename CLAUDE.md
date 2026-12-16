@@ -61,11 +61,12 @@ Si comunica il giudizio commerciale e il processo su misura, non l'informazione 
 
 ### Flusso di lavoro
 
-- **Approvazione script**: ogni script va su un artifact Design come storyboard 9:16 con testo, azioni o scene, caption e CTA sì/no. Titolo "Mira NN · titolo" per la linea A, "Gabriele NN · titolo" per la linea B. Gabriele commenta sul frame o sulla frase; con il commento "OK" lo script è approvato. Senza OK non si produce.
-- **GHL**: Claude carica MP4 e cover su `main` (GitHub Pages) e GHL li importa. **L'import è solo trasporto di file, non pubblicazione automatica.** Ordine: QC superato → caption e hashtag pronti in chat → Gabriele pubblica dall'app attivando Trial. L'ultimo tap è di Gabriele.
+- **Approvazione (linea A, sistema invariato)**: le proposte di copione con storyboard vanno nel **Cruscotto MIRA**, sezione "Da approvare" (collezione `approvazioni`). Gabriele le approva da lì in anticipo, così il calendario ha sempre 5–6 giorni programmati. Senza approvazione non si produce.
+- **Approvazione (linea B)**: storyboard 9:16 su artifact Design "Gabriele NN · titolo", approvato con il commento "OK".
+- **Pubblicazione (linea A, sistema invariato)**: Claude carica MP4 e cover su `main` (GitHub Pages) e programma i post su GHL (IG+FB, TikTok+YouTube) come prima; escono da soli all'orario. Niente Trial reels: l'account ha meno di 200 follower.
 - **Repo pubblico**: qui ci vanno solo video, cover e regole generiche. Niente nomi di clienti o prospect, note di consegna, dati o frasi delle call. Le note di consegna (hook, angolo, CTA sì/no, modifiche) vanno in chat.
 - Ogni feedback di Gabriele diventa regola permanente nella sezione della linea giusta.
-- I trial si giudicano contro altri trial, non contro i reel normali, e sempre dentro la stessa linea.
+- Trial reels: solo quando l'account supera i 200 follower; si giudicano contro altri trial, dentro la stessa linea.
 
 ## 2. Linea A — Mira Consulting · scenette AI
 
@@ -140,7 +141,7 @@ Si comunica il giudizio commerciale e il processo su misura, non l'informazione 
 - [ ] Sottotitoli grandi, in safe zone, una keyword arancione per riga.
 - [ ] Effetti bassi sotto la voce.
 - [ ] Nessuna promessa numerica, nessun keyword bait, nessun competitor nominato.
-- [ ] Script approvato con "OK" sull'artifact.
+- [ ] Copione approvato (linea A: "Da approvare" nel Cruscotto MIRA; linea B: "OK" sull'artifact).
 
 **Linea A**
 - [ ] Il dolore P1/P2 è chiaro entro 3 secondi, con un elemento B2B riconoscibile.
