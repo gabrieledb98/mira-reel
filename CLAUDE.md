@@ -15,7 +15,7 @@ Regole permanenti per script, montaggio e controllo qualità dei reel. Ogni sess
 - Prompt, regole e metriche delle due linee **non si mescolano**. Le regole della sezione 2 valgono solo per la A, quelle della sezione 3 solo per la B.
 - Se una richiesta non dice a quale linea appartiene, chiedilo prima di scrivere o montare.
 - Le metriche di una linea non si confrontano mai con quelle dell'altra.
-- Questo repo è il trasporto verso GHL dei video della **linea A**. Per la linea B il punto di caricamento è da confermare con Gabriele.
+- Questo repo è il trasporto verso GHL dei video della **linea A**. I video della linea B li carica Gabriele in automatico: non passano da questo repo né da GHL.
 
 ## 1. Comune alle due linee
 
@@ -80,7 +80,7 @@ Si comunica il giudizio commerciale e il processo su misura, non l'informazione 
 - Il meccanismo, quando compare, è sempre quello della sezione 1.
 - Notizie e trend solo se agganciano P1/P2 (i vecchi 05 ORO, 06 Meta AI, 07 voucher sono il caso da non ripetere).
 - Template, ritmo e durata: quelli dei reel già nel repo, finché Gabriele non decide diversamente.
-- CTA: finché Gabriele non definisce una regola propria della linea A, massimo 2 CTA in qualsiasi finestra di 5 video consecutivi.
+- CTA: massimo 2 CTA in qualsiasi finestra di 5 video consecutivi (confermato da Gabriele).
 
 ### Metriche
 
