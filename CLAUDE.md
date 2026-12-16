@@ -27,6 +27,17 @@ Ogni demo mostra la sequenza in quest'ordine, con grafiche grandi e leggibili:
 
 Niente schermate reali con testo minuscolo. Card sintetiche, una informazione per card.
 
+### Rotazione della demo (per non fare sempre la stessa demo)
+
+- **Demo completa** (tutti e 4 i passaggi): solo nei video con CTA, quindi al massimo 2 su 5.
+- **Negli altri video** si mostra solo il passaggio che risolve la scena, a rotazione:
+  - P1 (titolare al buio) → **Scheda aggiornata**: il titolare la apre senza chiamare nessuno.
+  - P2 (preventivo fermo) → **Alert** o **Agenda**: il follow-up ha già un nome e una data.
+  - Commerciale in macchina → **Vocale**: 40 secondi al posto di 15 minuti di CRM la sera.
+- **Si alterna il punto di vista**: un video dalla parte del commerciale, quello dopo dalla parte del titolare.
+- Nello stesso blocco di 5 non si apre due volte con lo stesso passaggio.
+- Chi ha visto più video deve vedere ogni volta una situazione nuova, con lo stesso meccanismo sotto.
+
 ### Formulazione di riferimento
 
 > Il commerciale non deve aggiornare il CRM. Deve vendere. Finito l'appuntamento manda un vocale: scheda, agenda e follow-up si aggiornano da soli.
@@ -82,7 +93,7 @@ Il vantaggio da comunicare è il giudizio commerciale e il processo su misura, n
 - **Demo o prova entro 7 secondi** quando il video la prevede (vocale → scheda → agenda → alert).
 - Tagliare le pause sopra 0,35 secondi.
 - Durata finale coerente con lo script: 55–75 secondi.
-- Chiusura: domanda diagnostica a schermo per circa 1 secondo.
+- Chiusura: domanda diagnostica a schermo **da quando Gabriele la pronuncia fino all'ultimo fotogramma, minimo 3 secondi**. A schermo al massimo 15 parole: se la domanda parlata è più lunga, a schermo va la versione corta.
 - Grafiche poche e grandi. Niente schermate con testo minuscolo.
 
 ### Sottotitoli
@@ -99,11 +110,11 @@ Il vantaggio da comunicare è il giudizio commerciale e il processo su misura, n
 
 ### Export e consegna
 
-Per ogni video, consegna il pacchetto completo:
+Per ogni video, consegna il pacchetto completo. Nomi chiari, numerazione progressiva, slug che dice di cosa parla il video:
 
-- `VXX_finale.mp4` — **1080×1920**, file leggero (sotto 100 MB). Mai 1440×2560.
-- `VXX_cover.jpg` — faccia grande + titolo leggibile a dimensione thumbnail.
-- `VXX_note.txt` — hook, angolo, CTA sì/no, cosa è stato cambiato rispetto al girato.
+- `video/NN-slug.mp4` — **1080×1920**, file leggero (sotto 100 MB). Mai 1440×2560. Esempio: `video/08-preventivo-fermo-9-giorni.mp4`.
+- `cover/NN-slug.jpg` — **fotogramma pulito** del video (senza sottotitoli né barra), scelto perché rende l'idea del video, con il soggetto nella zona visibile della griglia 3:4 (y 240–1680). Si genera con `kit/cover.js`. Niente titolo sovrapposto.
+- **Note** (hook, angolo, CTA sì/no, demo mostrata, modifiche rispetto al girato): nel messaggio di consegna in chat, **non nel repo**, perché il repo è pubblico.
 
 Una sola variante finale per video: niente quattro versioni quasi identiche da pubblicare come trial separati.
 
@@ -115,9 +126,9 @@ Verifica ogni punto sul file esportato, non sul progetto. Se un punto fallisce, 
 
 - [ ] Hook con posta in gioco entro i primi 3 secondi, testo a schermo diverso dal sottotitolo.
 - [ ] Scena commerciale reale, nessuna analogia generica.
-- [ ] Meccanismo MIRA mostrato correttamente: vocale → scheda → agenda/task → alert.
+- [ ] Meccanismo MIRA corretto: demo completa (vocale → scheda → agenda/task → alert) solo se il video ha CTA; altrimenti il singolo passaggio previsto dalla rotazione.
 - [ ] Durata 55–75 secondi, sostanza reale e non quattro slogan.
-- [ ] Chiusura con domanda diagnostica visibile circa 1 secondo.
+- [ ] Domanda diagnostica a schermo fino alla fine, minimo 3 secondi, massimo 15 parole.
 - [ ] CTA solo se il video rientra nei 2 su 5 consentiti; nessuna promessa numerica non dimostrata.
 - [ ] Se si parla di tempi dell'offerta: il problema è il follow-up durante l'attesa, non la durata della preparazione.
 
@@ -138,16 +149,16 @@ Verifica ogni punto sul file esportato, non sul progetto. Se un punto fallisce, 
 
 ### File
 
-- [ ] MP4 1080×1920, sotto 100 MB.
-- [ ] Cover JPG con faccia grande e titolo leggibile.
-- [ ] Note con hook, angolo, CTA sì/no e modifiche rispetto al girato.
+- [ ] `video/NN-slug.mp4` 1080×1920, sotto 100 MB.
+- [ ] `cover/NN-slug.jpg`: fotogramma pulito che rende l'idea del video, soggetto nella zona 3:4.
+- [ ] Note in chat: hook, angolo, CTA sì/no, demo mostrata, modifiche rispetto al girato.
 - [ ] Una sola variante finale consegnata.
 
 ## 5. Regole di lavoro
 
 - Ogni feedback di Gabriele sui contenuti diventa regola permanente: aggiorna questo file quando arriva un feedback nuovo.
 - Non riscrivere né parafrasare le frasi di Gabriele negli script: correggi solo refusi da dettatura e, al massimo, titoli o singole parole.
-- Pubblicazione e trial li decide Gabriele: il montaggio consegna il pacchetto, non pubblica.
+- Il montaggio resta montaggio. La pubblicazione resta com'è: Claude carica MP4 e cover in questo repo (GitHub Pages, branch `main`) e da lì GHL li importa. Quando e cosa pubblicare, e i trial, li decide Gabriele.
 - I trial si giudicano contro altri trial, non contro i reel normali.
 
 ## 6. Integrazioni (aggiunte il 16/12/2026)
