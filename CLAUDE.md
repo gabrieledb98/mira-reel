@@ -33,7 +33,7 @@ Niente schermate reali con testo minuscolo. Card sintetiche, una informazione pe
 - **Negli altri video** si mostra solo il passaggio che risolve la scena, a rotazione:
   - P1 (titolare al buio) → **Scheda aggiornata**: il titolare la apre senza chiamare nessuno.
   - P2 (preventivo fermo) → **Alert** o **Agenda**: il follow-up ha già un nome e una data.
-  - Commerciale in macchina → **Vocale**: 40 secondi al posto di 15 minuti di CRM la sera.
+  - Commerciale in macchina → **Vocale**: un vocale appena uscito dal cliente, invece della sessione di CRM la sera.
 - **Si alterna il punto di vista**: un video dalla parte del commerciale, quello dopo dalla parte del titolare.
 - Nello stesso blocco di 5 non si apre due volte con lo stesso passaggio.
 - Chi ha visto più video deve vedere ogni volta una situazione nuova, con lo stesso meccanismo sotto.
