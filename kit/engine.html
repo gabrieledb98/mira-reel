@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Mira · motore scenette</title>
+<!--
+  Motore delle scenette animate Mira (linea A), stile C "Scenetta" con camera viva.
+  render(t) disegna il fotogramma 1080×1920 dell'istante t, sempre identico per lo stesso t:
+  render.js lo fotografa 30 volte al secondo, cover.js ne prende uno pulito per la copertina.
+  Il copione è un file kit/scripts/NN-slug.js, scelto con ?s=scripts/NN-slug.js.
+  Formato del copione e regole di ritmo: kit/README.md.
+-->
+<style>
+@font-face{font-family:Poppins;font-weight:600;src:url(fonts/poppins-latin-600-normal.woff2)}
+@font-face{font-family:Poppins;font-weight:700;src:url(fonts/poppins-latin-700-normal.woff2)}
+@font-face{font-family:Poppins;font-weight:800;src:url(fonts/poppins-latin-800-normal.woff2)}
+@font-face{font-family:'DM Sans';font-weight:500;src:url(fonts/dm-sans-latin-500-normal.woff2)}
+@font-face{font-family:'DM Sans';font-weight:700;src:url(fonts/dm-sans-latin-700-normal.woff2)}
+:root{--navy:#002E5C;--ink:#0B1B33;--org:#FF5E1A;--grn:#00B67A;--red:#E5484D;--skin:#f2c7a5;--hair:#2b2b33}
+*{box-sizing:border-box}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#050f20}
+#stage{position:absolute;inset:0;overflow:hidden;font-family:Poppins,sans-serif;color:#fff}
+#cam{position:absolute;inset:0;overflow:hidden;z-index:0}
+#scrimT,#scrim,#title,#cap,#prog{z-index:1}
+.set{position:absolute;inset:0;overflow:hidden;display:none}
+.L{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:0 0}
+.a{position:absolute}
+.it{position:absolute;left:0;top:0;opacity:0}
+/* HUD: resta fermo sopra la camera */
+#scrimT{position:absolute;left:0;right:0;top:0;height:560px;background:linear-gradient(to top,transparent,rgba(3,12,28,.5))}
+#scrim{position:absolute;left:0;right:0;top:1300px;height:620px;background:linear-gradient(to bottom,transparent,rgba(3,12,28,.75) 35%,rgba(3,12,28,.75))}
+#title{position:absolute;left:40px;right:40px;top:200px;text-align:center;font-weight:800;font-size:96px;line-height:1.03;letter-spacing:-2px;text-transform:uppercase;text-shadow:0 8px 30px rgba(0,0,0,.55)}
+#title b{color:var(--org);font-weight:800}
+#title b.g{color:var(--grn)}
+#cap{position:absolute;left:60px;right:60px;top:1440px;text-align:center;font:800 80px Poppins;line-height:1.1;text-shadow:0 6px 0 rgba(0,0,0,.35),0 10px 40px rgba(0,0,0,.6)}
+#cap span{display:inline-block;margin:0 .13em;opacity:0}
+#cap .kw{color:var(--org)}
+#prog{position:absolute;left:0;top:0;height:12px;background:var(--org);width:0}
+/* elementi */
+.bub{background:#fff;color:var(--ink);border-radius:30px;padding:20px 30px;font:800 42px Poppins;box-shadow:0 20px 40px rgba(0,0,0,.35);white-space:nowrap;position:relative}
+.bub:after{content:'';position:absolute;left:40px;bottom:-26px;border:16px solid transparent;border-top:20px solid #fff}
+.bub.r:after{left:auto;right:40px}
+.bub b{color:var(--org)}
+.badge{font:800 38px Poppins;padding:12px 28px;border-radius:999px;white-space:nowrap;box-shadow:0 14px 30px rgba(0,0,0,.4);color:#fff}
+.voice{display:flex;align-items:center;gap:24px;padding:26px 34px;border-radius:44px 44px 12px 44px;background:#d9fdd3;color:#0b3d2e;box-shadow:0 26px 60px rgba(0,0,0,.45)}
+.voice .pl{width:80px;height:80px;border-radius:50%;background:var(--grn);display:grid;place-items:center}
+.voice .wave{display:flex;align-items:center;gap:7px;height:80px}
+.voice i{display:block;width:9px;border-radius:9px;background:#2b7a5c}
+.voice b{font:700 34px 'DM Sans'}
+.card{background:#fff;color:var(--ink);border-radius:36px;font-family:'DM Sans';overflow:hidden;box-shadow:0 50px 100px rgba(0,0,0,.55)}
+.card .hd{display:flex;align-items:center;gap:22px;padding:34px 40px 26px;font:700 46px Poppins;border-bottom:2px solid #e9edf3}
+.av{width:74px;height:74px;border-radius:50%;background:var(--navy);display:grid;place-items:center;color:#fff;font:800 30px Poppins;flex:none}
+.av svg{width:44px;height:44px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:24px 40px;border-bottom:2px solid #f0f2f6;font-size:40px}
+.row:last-child{border:0}.row .k{color:#6b7a90;font-weight:500}.row .v{font-weight:700;text-align:right}
+.chip{padding:8px 22px;border-radius:999px;font:700 30px 'DM Sans';color:#fff;white-space:nowrap}
+.tag{position:absolute;right:-20px;top:-40px;padding:16px 34px;border-radius:22px;font:800 38px Poppins;color:#fff;background:var(--grn);box-shadow:0 14px 30px rgba(0,0,0,.35)}
+.stamp{padding:16px 40px;border:8px solid currentColor;border-radius:22px;font:800 66px Poppins;text-transform:uppercase;background:rgba(255,255,255,.06);white-space:nowrap}
+.alert{display:flex;align-items:center;gap:24px;padding:28px 40px;border-radius:32px;background:#fff;color:var(--ink);box-shadow:0 30px 70px rgba(0,0,0,.5);font-family:'DM Sans';width:900px}
+.alert .ic{width:92px;height:92px;border-radius:24px;display:grid;place-items:center;flex:none}
+.alert .ic svg{width:56px;height:56px}
+.alert .t1{font:800 40px Poppins}.alert .t2{font:500 34px 'DM Sans';color:#6b7a90;margin-top:4px}
+.icon{display:grid;place-items:center;border-radius:50%}
+.icon svg{width:56%;height:56%}
+.txt{text-align:center;font:700 46px Poppins}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><filter id="mb" x="-20%" y="-5%" width="140%" height="110%"><feGaussianBlur id="mbg" stdDeviation="0 0"/></filter></svg>
+<div id="stage">
+  <div id="cam"></div>
+  <div id="scrimT"></div><div id="scrim"></div>
+  <div id="title"></div>
+  <div id="cap"></div>
+  <div id="prog"></div>
+</div>
+<script>
+// ---------- utilità usate anche dai copioni ----------
+const W = 1080, H = 1920;
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const E = {
+  lin: x => x,
+  out: x => 1 - Math.pow(1 - x, 3),
+  io: x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2,
+  back: x => { const c = 1.70158, d = c + 1; return 1 + d * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); },
+  expo: x => x <= 0 ? 0 : x >= 1 ? 1 : x < .5 ? Math.pow(2, 20 * x - 10) / 2 : (2 - Math.pow(2, -20 * x + 10)) / 2,
+};
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+
+// Sottotitoli: ogni chiamata a words() è un blocco a schermo (max 2 righe, "/" = a capo),
+// parole distribuite tra t0 e t1, *keyword* in arancione.
+// Con la voce vera i tempi vengono dalla trascrizione: caps = [{t, w, k, br, g}].
+let CAPG = 0;
+function words(text, t0, t1) { const g = CAPG++;
+  const ws = text.split(/\s+/).filter(Boolean), real = ws.filter(w => w !== '/');
+  const step = (t1 - t0) / Math.max(1, real.length); const out = []; let i = 0, nl = false;
+  for (const w of ws) {
+    if (w === '/') { nl = true; continue; }
+    out.push({ t: +(t0 + step * i++).toFixed(3), w: w.replace(/\*/g, ''), k: /\*/.test(w), br: nl, g }); nl = false;
+  }
+  return out;
+}
+const P = new URLSearchParams(location.search);
+document.write('<script src="' + (P.get('s') || 'scripts/00-anteprima.js') + '"><\/script>');
+</script>
+<script>
+// ---------- icone ----------
+const ICON = {
+  doc: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/>',
+  mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+  user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',
+  cal: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+  bell: '<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/>',
+  check: '<path d="M5 12l5 5 9-10"/>', x: '<path d="M6 6l12 12M18 6L6 18"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  phone: '<path d="M5 4h4l2 5-3 2a11 11 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 6a2 2 0 0 1 2-2z"/>',
+  euro: '<path d="M18 6a7 7 0 1 0 0 12M4 10h10M4 14h10"/>',
+  alert: '<path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/>',
+  play: '<path d="M8 5v14l11-7z" fill="currentColor" stroke="none"/>',
+};
+const svg = (n, c = '#fff', sw = 2.2) => `<svg viewBox="0 0 24 24" fill="none" stroke="${c}" color="${c}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round">${ICON[n] || ''}</svg>`;
+
+// ---------- personaggi ricorrenti (sempre questi, non cambiano tra un video e l'altro) ----------
+// Titolare: camicia blu, capelli scuri. Commerciale: giacca navy, in macchina arancione Mira.
+const FACE = {
+  perplesso: '<path d="M262 305 l22 -6 M312 299 l22 6" stroke="#2b2b33" stroke-width="6" stroke-linecap="round"/><path d="M282 360 q15 -10 30 0" stroke="#2b2b33" stroke-width="6" fill="none" stroke-linecap="round"/>',
+  sereno: '<path d="M264 300 q10 -8 22 -4 M312 296 q12 -4 22 4" stroke="#2b2b33" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M280 352 q17 16 34 0" stroke="#2b2b33" stroke-width="6" fill="none" stroke-linecap="round"/>',
+};
+function titolare(pose = 'perplesso') {
+  const arm = pose === 'perplesso'
+    ? '<path d="M410 460 C440 400 420 340 380 330" stroke="#1d4f86" stroke-width="44" fill="none" stroke-linecap="round"/><circle cx="376" cy="322" r="26" fill="#f2c7a5"/>'
+    : '<path d="M400 470 C450 470 470 440 470 420" stroke="#1d4f86" stroke-width="44" fill="none" stroke-linecap="round"/><rect x="448" y="360" width="46" height="80" rx="10" fill="#0b1b33"/><rect x="454" y="368" width="34" height="58" rx="6" fill="#00B67A"/><circle cx="470" cy="440" r="22" fill="#f2c7a5"/>';
+  return `<svg width="760" height="760" viewBox="0 0 700 760">
+    <ellipse cx="300" cy="740" rx="300" ry="18" fill="#00000040"/>
+    <rect x="150" y="330" width="230" height="300" rx="40" fill="#0a2342"/>
+    <path d="M175 640 C175 470 215 400 300 400 C385 400 425 470 425 640 Z" fill="#1d4f86"/>
+    <circle cx="300" cy="320" r="78" fill="#f2c7a5"/>
+    <path d="M222 305 C222 245 260 230 300 230 C350 230 380 255 378 300 C360 280 320 272 290 276 C258 280 236 292 222 305Z" fill="#2b2b33"/>
+    <circle cx="275" cy="325" r="7" fill="#2b2b33"/><circle cx="320" cy="325" r="7" fill="#2b2b33"/>
+    ${FACE[pose] || FACE.perplesso}${arm}
+    <rect x="0" y="560" width="700" height="40" rx="10" fill="#c98a52"/>
+    <rect x="30" y="600" width="40" height="150" fill="#a46c3c"/><rect x="630" y="600" width="40" height="150" fill="#a46c3c"/>
+    <path d="M430 440 L620 440 L640 560 L450 560 Z" fill="#0f2a4a"/><rect x="420" y="552" width="240" height="14" rx="6" fill="#33557d"/>
+    <rect x="470" y="470" width="120" height="16" rx="8" fill="#ffffff30"/><rect x="470" y="500" width="80" height="16" rx="8" fill="#ffffff30"/>
+    <rect x="90" y="505" width="60" height="58" rx="10" fill="#fff"/><path d="M150 520 a18 18 0 0 1 0 30" stroke="#fff" stroke-width="10" fill="none"/>
+  </svg>`;
+}
+function auto() {
+  const wh = cx => `<g class="wh"><circle cx="${cx}" cy="430" r="78" fill="#1b2530"/><circle cx="${cx}" cy="430" r="38" fill="#8a96a6"/><rect x="${cx - 4}" y="392" width="8" height="76" fill="#1b2530"/></g>`;
+  return `<svg width="1000" height="560" viewBox="0 0 1000 560">
+    <ellipse cx="500" cy="520" rx="430" ry="20" fill="#00000060"/>
+    <path d="M80 420 L110 300 C130 250 170 220 230 215 L330 120 C360 95 400 85 450 85 L640 85 C690 85 730 105 760 140 L840 230 C900 240 930 280 930 340 L930 420 Z" fill="#FF5E1A"/>
+    <path d="M360 140 C380 120 405 112 440 112 L560 112 L560 225 L280 225 Z" fill="#9ccbf2"/>
+    <path d="M590 112 L640 112 C675 112 700 125 722 150 L790 225 L590 225 Z" fill="#9ccbf2"/>
+    <circle cx="470" cy="175" r="40" fill="#f2c7a5"/><path d="M430 168 C430 135 450 128 470 128 C495 128 512 140 510 165 C495 152 470 150 452 154 C440 157 433 162 430 168Z" fill="#2b2b33"/>
+    <circle cx="482" cy="178" r="5" fill="#2b2b33"/>
+    <path d="M415 225 C420 205 440 205 470 205 C500 205 520 210 525 225 Z" fill="#0f2a4a"/>
+    <rect x="500" y="150" width="26" height="46" rx="6" fill="#0b1b33"/>
+    ${wh(250)}${wh(760)}
+    <rect x="880" y="300" width="50" height="26" rx="8" fill="#ffe08a"/>
+  </svg>`;
+}
+
+// ---------- set: ambienti con piani di profondità (d<1 lontano, d>1 primo piano) ----------
+const SETS = {
+  ufficio: o => [
+    { d: .25, html: `
+      <div class="a" style="left:-700px;top:-500px;width:2480px;height:2200px;background:linear-gradient(180deg,${o.giorno ? '#2d5f96,#3f74ad' : '#0b2b55,#123b6e'})"></div>
+      <div class="a" style="left:560px;top:420px;width:420px;height:560px;border-radius:24px;border:18px solid #0a2342;background:${o.giorno ? 'linear-gradient(180deg,#8fc6f2,#d7ecfb)' : 'radial-gradient(circle at 70% 22%,#ffe9a8 0 26px,transparent 28px),linear-gradient(180deg,#061227,#16386a)'}"></div>
+      <div class="a" style="left:578px;top:780px;width:384px;height:180px;background:repeating-linear-gradient(90deg,${o.giorno ? '#6e8fb3' : '#0a2342'} 0 52px,transparent 52px 76px)"></div>
+      ${o.giorno ? '' : '<div class="a" style="left:600px;top:810px;width:12px;height:12px;background:#ffd36b;box-shadow:76px 30px #ffd36b,152px 0 #ffd36b,228px 46px #ffd36b,300px 14px #ffd36b,40px 80px #ffd36b,190px 90px #ffd36b"></div>'}
+      <div class="a" style="left:752px;top:420px;width:18px;height:560px;background:#0a2342"></div>
+      <div class="a" style="left:40px;top:470px;width:260px;height:190px;border:12px solid #0a2342;background:linear-gradient(135deg,#1d4f86,#0d2c52)"></div>
+      <div class="a" style="left:-700px;top:1290px;width:2480px;height:1000px;background:linear-gradient(180deg,#0d2f57,#08203f)"></div>` },
+    { d: 1.7, html: `
+      <svg class="a" style="left:-140px;top:1200px;filter:blur(10px)" width="520" height="800" viewBox="0 0 520 800">
+        <path d="M200 800 C190 600 120 520 30 470 C140 480 220 560 240 700Z" fill="#0f5a43"/>
+        <path d="M240 800 C250 560 330 430 470 380 C360 470 300 580 290 800Z" fill="#137055"/>
+        <path d="M220 800 C200 520 230 330 300 200 C290 380 280 560 270 800Z" fill="#0c4a37"/>
+        <rect x="120" y="680" width="230" height="160" rx="20" fill="#5a3a22"/></svg>
+      <div class="a" style="left:880px;top:1350px;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,#ffd99a 0,#ff9d4d55 40%,transparent 70%);filter:blur(16px)"></div>` },
+  ],
+  strada: o => [
+    { d: .2, html: `
+      <div class="a" style="left:-900px;top:-500px;width:2880px;height:1600px;background:linear-gradient(180deg,#0a2a52,#2a5c94 80%,#ff9a5a)"></div>
+      <svg class="a" style="left:-900px;top:820px" width="2880" height="420" viewBox="0 0 2680 420"><path d="M0 420 V250 h120 v-90 h90 v130 h80 V120 h110 v170 h70 v-60 h120 v190 h90 V180 h130 v110 h80 v-70 h100 v200 h90 V140 h120 v150 h70 v-40 h130 v170 h90 V200 h110 v90 h100 v-110 h120 v240 h80 V230 h120 v190 Z" fill="#0d2442"/></svg>` },
+    { d: .55, html: `
+      <div class="a" style="left:-900px;top:1180px;width:2880px;height:1000px;background:#25303c"></div>
+      <div class="a" style="left:80px;top:760px;width:14px;height:430px;background:#0d1b2c;box-shadow:600px 0 #0d1b2c,1200px 0 #0d1b2c,-600px 0 #0d1b2c"></div>
+      <div class="a" style="left:40px;top:740px;width:90px;height:26px;border-radius:13px;background:#ffd36b;box-shadow:600px 0 #ffd36b,1200px 0 #ffd36b,-600px 0 #ffd36b,0 0 60px #ffd36b"></div>` },
+    { d: 1, html: `<div class="a road" style="left:-900px;top:1390px;width:2880px;height:14px;background:repeating-linear-gradient(90deg,#e9eef5 0 120px,transparent 120px 220px)"></div>`, move: (n, t) => { n.querySelector('.road').style.backgroundPosition = `${-t * (o.ferma ? 0 : 900)}px 0`; } },
+    { d: 1.8, html: `<div class="a posts" style="left:-900px;top:1500px;width:2880px;height:500px;filter:blur(12px);background:repeating-linear-gradient(90deg,#0b1420 0 70px,transparent 70px 520px)"></div>`, move: (n, t) => { n.querySelector('.posts').style.backgroundPosition = `${-t * (o.ferma ? 0 : 1400)}px 0`; } },
+  ],
+  navy: o => [
+    { d: .3, html: `
+      <div class="a" style="left:-700px;top:-500px;width:2480px;height:2900px;background:radial-gradient(70% 50% at 50% 40%,#0f3d72,#061a36 70%)"></div>
+      <div class="a" style="left:-300px;top:800px;width:900px;height:900px;border-radius:50%;background:${o.blob1 || '#00B67A'};filter:blur(160px);opacity:.35"></div>
+      <div class="a" style="left:500px;top:200px;width:900px;height:900px;border-radius:50%;background:${o.blob2 || '#1f6fd1'};filter:blur(160px);opacity:.4"></div>
+      <div class="a grid" style="left:-1080px;top:1100px;width:3240px;height:1100px;transform-origin:50% 0;transform:perspective(700px) rotateX(62deg);background-image:linear-gradient(rgba(140,180,255,.18) 2px,transparent 2px),linear-gradient(90deg,rgba(140,180,255,.18) 2px,transparent 2px);background-size:150px 150px"></div>`,
+      move: (n, t) => { n.querySelector('.grid').style.backgroundPosition = `0 ${(t * 60) % 150}px`; } },
+  ],
+};
+
+// ---------- elementi ----------
+function el(html, cls = '') { const d = document.createElement('div'); d.className = 'it ' + cls; d.innerHTML = html; return d; }
+const BUILD = {
+  titolare: it => el(titolare(it.pose)),
+  auto: it => { const n = el(auto()); n._wh = [...n.querySelectorAll('.wh')]; n._wh.forEach(w => { w.style.transformBox = 'fill-box'; w.style.transformOrigin = 'center'; }); return n; },
+  bub: it => el(`<div class="bub ${it.side === 'r' ? 'r' : ''}">${it.txt}</div>`),
+  badge: it => el(`<div class="badge" style="background:${it.color || 'var(--red)'}">${it.txt}</div>`),
+  voice: it => { const n = el(`<div class="voice"><div class="pl">${svg('play')}</div><div class="wave">${Array.from({ length: 12 }, () => `<i style="height:${24 + rnd() * 56}px"></i>`).join('')}</div><b>${it.dur || '0:42'}</b></div>`); n._bars = [...n.querySelectorAll('.wave i')]; return n; },
+  card: it => {
+    const rows = (it.rows || []).map(r => `<div class="row"><span class="k">${r.k}</span>${r.chip ? `<span class="chip" style="background:${r.chip}">${r.v}</span>` : `<span class="v">${r.v}</span>`}</div>`).join('');
+    const n = el(`<div class="card" style="width:${it.w || 860}px"><div class="hd"><div class="av">${it.av || svg(it.icon || 'user')}</div>${it.head}</div>${rows}</div>${it.tag ? `<div class="tag" style="background:${it.tag.color || 'var(--grn)'}">${it.tag.txt}</div>` : ''}`);
+    n._rows = [...n.querySelectorAll('.row')]; n._tag = n.querySelector('.tag'); n.style.transformStyle = 'preserve-3d'; return n;
+  },
+  alert: it => el(`<div class="alert"><div class="ic" style="background:${it.color || 'var(--org)'}">${svg(it.icon || 'bell')}</div><div><div class="t1">${it.txt}</div>${it.sub ? `<div class="t2">${it.sub}</div>` : ''}</div></div>`),
+  stamp: it => el(`<div class="stamp" style="color:${it.color || 'var(--org)'}">${it.txt}</div>`),
+  icon: it => { const s = it.size || 260, c = it.color || 'var(--org)'; return el(`<div class="icon" style="width:${s}px;height:${s}px;background:${c};box-shadow:0 30px 70px rgba(0,0,0,.45)">${svg(it.name, '#fff', 2)}</div>`); },
+  txt: it => el(`<div class="txt" style="width:${it.w || 900}px;${it.style || ''}">${it.txt}</div>`),
+};
+// entrata di default per tipo
+const FX = { titolare: 'fade', auto: 'drive', card: 'card3d', stamp: 'slam', bub: 'pop', badge: 'pop', voice: 'pop', alert: 'drop', icon: 'pop', txt: 'up' };
+
+// ---------- costruzione ----------
+const R = window.REEL, cam = document.getElementById('cam');
+const SC = R.scenes.map((s, i) => {
+  const root = document.createElement('div'); root.className = 'set'; cam.appendChild(root);
+  const layers = (SETS[s.set] || SETS.navy)(s.opt || {}).map(l => {
+    const n = document.createElement('div'); n.className = 'L'; n.innerHTML = l.html; root.appendChild(n); return { n, d: l.d, move: l.move };
+  });
+  const items = (s.items || []).map(it => {
+    const n = document.createElement('div'); n.className = 'L'; root.appendChild(n);
+    const node = BUILD[it.type](it); n.appendChild(node);
+    layers.push({ n, d: it.d ?? 1 });
+    return { it, node };
+  });
+  // ordine di profondità: gli elementi stanno sopra lo sfondo ma sotto il primo piano sfocato
+  [...layers].sort((a, b) => a.d - b.d).forEach((l, z) => l.n.style.zIndex = z);
+  return { ...s, i, root, layers, items };
+});
+const DUR = R.dur || R.scenes[R.scenes.length - 1].to;
+const SW = .32; // durata swish
+
+// sottotitoli: un blocco per ogni words() del copione
+const LINES = []; for (const w of R.caps || []) {
+  const c = LINES[LINES.length - 1];
+  if (!c || c[0].g !== w.g) LINES.push([w]); else c.push(w);
+}
+LINES.forEach((l, i) => { l.end = Math.min(LINES[i + 1] ? LINES[i + 1][0].t : DUR, l[l.length - 1].t + 2.2); });
+
+// ---------- camera ----------
+// chiavi per scena, tempo relativo all'inizio scena: [t, cx, cy, zoom, rot, easing]
+function camAt(keys, t) {
+  if (!keys || !keys.length) keys = [[0, 0, 0, 1, 0], [99, 0, 0, 1.08, 0, 'io']];
+  if (t <= keys[0][0]) return keys[0];
+  for (let i = 0; i < keys.length - 1; i++) {
+    const a = keys[i], b = keys[i + 1];
+    if (t <= b[0]) { const k = (E[b[5]] || E.io)(clamp((t - a[0]) / (b[0] - a[0]))); return [t, ...[1, 2, 3, 4].map(j => (a[j] ?? 0) + ((b[j] ?? 0) - (a[j] ?? 0)) * k)]; }
+  }
+  return keys[keys.length - 1];
+}
+function place(s, t, offX, offY, shake) {
+  const lt = t - s.from, [, cx, cy, z, rot] = camAt(s.cam, lt);
+  s.root.style.display = 'block';
+  for (const l of s.layers) {
+    const k = 1 + (z - 1) * l.d;
+    l.n.style.transform = `translate(${540 + offX * l.d + shake}px,${960 + offY * l.d}px) rotate(${(rot || 0) * l.d}deg) scale(${k}) translate(${-540 - cx * l.d}px,${-960 - cy * l.d}px)`;
+    if (l.move) l.move(l.n, t);
+  }
+  for (const { it, node } of s.items) animItem(it, node, lt, s.to - s.from);
+}
+function animItem(it, n, lt, sdur) {
+  const at = it.at || 0, out = it.out ?? sdur + 1;
+  const a = clamp((lt - at) / (it.dur || .45));
+  if (lt < at || lt >= out) { n.style.opacity = 0; return; }
+  const zo = clamp((out - lt) / .25);
+  const fx = it.fx || FX[it.type] || 'pop', x = it.x ?? 540, y = it.y ?? 900, r = it.rot || 0, sc = it.scale || 1;
+  let dx = 0, dy = 0, s = 1, op = Math.min(E.out(a), zo), extra = '';
+  if (fx === 'pop') s = .5 + .5 * E.back(a);
+  if (fx === 'up') dy = 60 * (1 - E.out(a));
+  if (fx === 'drop') { dy = -140 * (1 - E.back(a)); }
+  if (fx === 'slam') { s = 2.2 - 1.2 * E.out(a); op = Math.min(clamp(a * 3), zo); }
+  if (fx === 'fade') op = Math.min(clamp((lt - at) / .3), zo);
+  if (fx === 'drive') { const d = it.drive || 1.4; dx = (it.from ?? -900) * (1 - E.out(clamp((lt - at) / d))); op = zo; dy = Math.sin(lt * 22) * 2; }
+  if (fx === 'card3d') {
+    const ca = clamp((lt - at) / (it.turn || 2.6));
+    extra = ` perspective(1600px) rotateY(${(it.ry ?? 28) * (1 - E.io(ca)) - 8 * E.io(ca)}deg) rotateX(${8 - 6 * E.io(ca)}deg)`;
+    s = .85 + .15 * E.out(a);
+  }
+  n.style.opacity = op;
+  n.style.transform = `translate(${x + dx}px,${y + dy}px) translate(-50%,-50%) rotate(${r}deg) scale(${s * sc})${extra}`;
+  // movimenti interni
+  if (n._wh) n._wh.forEach(w => w.style.transform = `rotate(${lt * 360 * (lt - at < (it.drive || 1.4) ? 1.5 : .2)}deg)`);
+  if (n._bars) n._bars.forEach((b, i) => b.style.transform = `scaleY(${.45 + .55 * Math.abs(Math.sin(lt * 7 + i * .7))})`);
+  if (n._rows) n._rows.forEach((rw, i) => { const ra = clamp((lt - at - .5 - i * (it.stagger ?? .35)) / .35); rw.style.opacity = ra; rw.style.transform = `translateX(${50 * (1 - E.out(ra))}px)`; });
+  if (n._tag) { const ta = clamp((lt - at - (it.tag.at ?? 2)) / .3); n._tag.style.opacity = ta; n._tag.style.transform = `rotate(6deg) scale(${1.8 - .8 * E.out(ta)})`; }
+}
+
+// ---------- render(t) ----------
+const mbg = document.getElementById('mbg'), T = document.getElementById('title'), C = document.getElementById('cap'), PR = document.getElementById('prog');
+function render(t) {
+  SC.forEach(s => s.root.style.display = 'none');
+  let blur = 0;
+  const i = Math.max(0, SC.findIndex(s => t >= s.from && t < s.to) === -1 ? SC.length - 1 : SC.findIndex(s => t >= s.from && t < s.to));
+  const cur = SC[i], prev = SC[i - 1], next = SC[i + 1];
+  // swish: centrato sul cambio scena, da metà della scena uscente a metà di quella entrante
+  const sw = (a, b, tc) => {
+    const dir = b.dir ?? 1, u = clamp((t - (tc - SW / 2)) / SW), p = E.expo(u);
+    const vert = b.cut === 'swishV';
+    place(a, t, vert ? 0 : -p * 1500 * dir, vert ? -p * 2000 * dir : 0, 0);
+    place(b, t, vert ? 0 : (1 - p) * 1500 * dir, vert ? (1 - p) * 2000 * dir : 0, 0);
+    blur = Math.sin(Math.PI * u) * 40; mbg.setAttribute('stdDeviation', vert ? `0 ${blur.toFixed(1)}` : `${blur.toFixed(1)} 0`);
+  };
+  if (next && (next.cut || 'swish') !== 'hard' && t > cur.to - SW / 2) sw(cur, next, cur.to);
+  else if (prev && (cur.cut || 'swish') !== 'hard' && t < cur.from + SW / 2) sw(prev, cur, cur.from);
+  else {
+    const since = t - cur.from - SW / 2; // piccola scossa all'arrivo
+    const shake = since >= 0 && since < .25 && i > 0 && (cur.cut || 'swish') !== 'hard' ? Math.sin(since * 60) * 14 * (1 - since / .25) : 0;
+    place(cur, t, 0, 0, shake);
+  }
+  cam.style.filter = blur > .5 ? 'url(#mb)' : 'none';
+
+  // HUD: titolo della scena
+  const ts = SC.find(s => t >= s.from + (s.titleAt ?? .15) && t < s.to);
+  if (ts && ts.title) {
+    if (T._k !== ts) { T._k = ts; T.innerHTML = ts.title; }
+    const a = clamp((t - ts.from - (ts.titleAt ?? .15)) / .35); T.style.opacity = E.out(a); T.style.transform = `translateY(${40 * (1 - E.out(a))}px)`;
+  } else T.style.opacity = 0;
+  // sottotitoli parola per parola
+  const ln = LINES.find(l => t >= l[0].t && t < l.end);
+  if (C._ln !== ln) { C._ln = ln; C.innerHTML = ln ? ln.map(w => (w.br ? '<br>' : '') + `<span class="${w.k ? 'kw' : ''}">${w.w}</span>`).join(' ') : ''; }
+  if (ln) [...C.querySelectorAll('span')].forEach((sp, j) => { const a = clamp((t - ln[j].t) / .12); sp.style.opacity = a; sp.style.transform = `translateY(${14 * (1 - a)}px) scale(${.9 + .1 * E.back(a)})`; });
+  PR.style.width = clamp(t / DUR) * 100 + '%';
+}
+window.render = render; window.DUR = DUR;
+render(+(P.get('t') || 0));
+</script>
+</body>
+</html>

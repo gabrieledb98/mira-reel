@@ -79,7 +79,8 @@ Si comunica il giudizio commerciale e il processo su misura, non l'informazione 
 - Una metafora che piace a chiunque ma non fa pensare a un titolare B2B non si pubblica: porta reach dal pubblico sbagliato.
 - Il meccanismo, quando compare, è sempre quello della sezione 1.
 - Notizie e trend solo se agganciano P1/P2 (i vecchi 05 ORO, 06 Meta AI, 07 voucher sono il caso da non ripetere).
-- Template, ritmo e durata: quelli dei reel già nel repo, finché Gabriele non decide diversamente.
+- Motore, template e formato del copione: `kit/engine.html` e `kit/README.md`. Il motore vive nel repo: ogni modifica si committa, mai lasciarlo solo in una sessione.
+- Ritmo (approvato da Gabriele): un movimento di camera ogni 2–3 secondi, swish solo al cambio scena. Durata come i reel già nel repo, finché Gabriele non decide diversamente.
 - **Stile grafico (scelto da Gabriele, stile C "Scenetta")**: personaggi piatti e ricorrenti (titolare, commerciale) dentro scene vere (ufficio, macchina), poi card grandi del meccanismo su fondo navy con griglia. Stessi personaggi in ogni video: sono la firma dell'account.
 - **Camera viva**: scene su più piani di profondità (sfondo, personaggio, primo piano sfocato) con parallasse; zoom in e out, panoramiche destra/sinistra, swish rapidi con scia di movimento tra una scena e l'altra, card del meccanismo in leggera rotazione 3D. Titolo e sottotitoli restano fermi sopra la camera, con una sfumatura scura dietro i sottotitoli.
 - Lo swish è visivo: il suono resta morbido e basso sotto la voce (vedi Tecnica comune).
