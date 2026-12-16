@@ -166,6 +166,7 @@ Verifica ogni punto sul file esportato, non sul progetto. Se un punto fallisce, 
 
 - Ogni feedback di Gabriele sui contenuti diventa regola permanente: aggiorna questo file quando arriva un feedback nuovo.
 - Non riscrivere né parafrasare le frasi di Gabriele negli script: correggi solo refusi da dettatura e, al massimo, titoli o singole parole.
+- **Approvazione script**: ogni script va su un artifact Design (titolo "Reel MIRA NN · titolo") come storyboard 9:16 con il parlato, le azioni, la caption e la CTA sì/no. Gabriele commenta sul frame o sulla frase. Con il commento "OK" lo script è approvato; senza OK non si registra e non si monta.
 - Il montaggio resta montaggio. Claude carica MP4 e cover in questo repo (GitHub Pages, branch `main`) e da lì GHL li importa. **L'import in GHL è solo trasporto di file, non pubblicazione automatica.** Ordine: controllo qualità superato → caption e hashtag pronti in chat → Gabriele pubblica dall'app attivando Trial. L'ultimo tap è di Gabriele.
 - **Repo pubblico**: qui dentro ci vanno solo video, cover e regole generiche. Niente nomi di clienti o prospect, note di consegna, dati o frasi delle call, riferimenti riconoscibili.
 - **Fatti dalle call**: numeri e frasi presi dai riepiloghi Fathom si verificano sulla trascrizione intera prima di diventare hook o autorità. Se non sono confermati si tolgono o si ammorbidiscono. In video l'autorità è sempre anonima ("in una call, un'azienda con…").
