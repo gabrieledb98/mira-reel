@@ -1,13 +1,19 @@
-// Copertina del Reel: un fotogramma del video, pulito (senza sottotitoli, barra e titolo se richiesto),
+// Copertina del Reel: un fotogramma del video, pulito (senza sottotitoli e barra),
 // con il soggetto nella zona che resta visibile nella griglia del profilo (3:4, y 240–1680).
-// Uso: node cover.js scripts/NN-slug.js <secondo> [out=cover.jpg] [spostamentoY=0] [zoom=1] [titolo=si|no]
+// Uso nuovo (motore stile C):  node cover.js scripts/NN-slug.js <secondo> [out=cover.jpg] [spostamentoY=0] [zoom=1] [titolo=si|no]
+// Uso vecchio (compatibile):    node cover.js <secondo> [spostamentoY=0] [zoom=1] [out=cover.jpg]
+//   carica engine.html + scenes.js della stessa cartella: lo usano le attività automatiche del cruscotto.
 const { chromium } = require('playwright');
 const path = require('path');
 (async () => {
-  const [script, t, out = 'cover.jpg', dy = 0, z = 1, titolo = 'si'] = process.argv.slice(2);
+  const a = process.argv.slice(2);
+  const old = !isNaN(Number(a[0]));
+  const [script, t, out, dy, z, titolo] = old
+    ? [null, a[0], a[3] || 'cover.jpg', a[1] || 0, a[2] || 1, 'si']
+    : [a[0], a[1], a[2] || 'cover.jpg', a[3] || 0, a[4] || 1, a[5] || 'si'];
   const b = await chromium.launch();
   const p = await b.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
-  await p.goto('file://' + __dirname + '/engine.html?s=' + encodeURIComponent(script));
+  await p.goto('file://' + __dirname + '/engine.html' + (script ? '?s=' + encodeURIComponent(script) : ''));
   await p.evaluate(() => document.fonts.ready);
   await p.evaluate(([t, dy, z, titolo]) => {
     render(t);
@@ -16,6 +22,7 @@ const path = require('path');
     const cam = document.getElementById('cam');
     cam.style.transform = (cam.style.transform || '') + ` translateY(${dy}px) scale(${z})`;
   }, [Number(t), Number(dy), Number(z), titolo]);
-  await p.screenshot({ path: path.resolve(out), type: 'jpeg', quality: 92 });
+  const o = old && !out.startsWith('/') ? __dirname + '/' + out : path.resolve(out);
+  await p.screenshot({ path: o, type: 'jpeg', quality: 92 });
   await b.close();
 })();
