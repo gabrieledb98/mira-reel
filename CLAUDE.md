@@ -86,8 +86,10 @@ Si comunica il giudizio commerciale e il processo su misura, non l'informazione 
 - **Camera viva**: scene su più piani di profondità (sfondo, personaggio, primo piano sfocato) con parallasse; zoom in e out, panoramiche destra/sinistra, swish rapidi con scia di movimento tra una scena e l'altra, card del meccanismo in leggera rotazione 3D. Titolo e sottotitoli restano fermi sopra la camera, con una sfumatura scura dietro i sottotitoli.
 - **Quello che la voce nomina si vede** (feedback Gabriele): se si parla di nave, a schermo c'è la nave, grande e in movimento. Il commerciale si vede nella sua giornata vera: esce dall'appuntamento, telefona, guida, manda il vocale. Niente scene ripetute uguali: ogni scena aggiunge un momento della routine.
 - **Più profondità**: stile cartoon classico con volume (ombre, luce da un lato), camera che ruota in 3D tra i piani, personaggi che camminano e si muovono. Non realistico.
+- **Cambi scena dinamici** (feedback Gabriele, dal 47 in poi): ogni cambio scena ha un movimento deciso, alternando zoom in, zoom out, spostamento a destra e a sinistra, come nei reel virali del momento. Mai due cambi uguali di fila.
 - Lo swish è visivo: il suono resta morbido e basso sotto la voce (vedi Tecnica comune).
 - CTA: massimo 2 CTA in qualsiasi finestra di 5 video consecutivi (confermato da Gabriele).
+- **Caption** (feedback Gabriele): niente riferimenti alla metafora (nave, pizza, treno…), così Instagram non la indicizza sul pubblico sbagliato. Parla solo di azienda B2B, con le parole chiave del pubblico: titolare, imprenditore, commerciali, agenti, rete vendita, trattative, preventivi, follow-up, CRM, pipeline, clienti B2B, vendite. Le stesse parole chiave vanno negli hashtag.
 
 ### Metriche
 
