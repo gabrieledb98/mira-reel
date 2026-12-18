@@ -84,6 +84,8 @@ Si comunica il giudizio commerciale e il processo su misura, non l'informazione 
 - Ritmo (approvato da Gabriele): un movimento di camera ogni 2–3 secondi, swish solo al cambio scena. Durata come i reel già nel repo, finché Gabriele non decide diversamente.
 - **Stile grafico (scelto da Gabriele, stile C "Scenetta")**: personaggi piatti e ricorrenti (titolare, commerciale) dentro scene vere (ufficio, macchina), poi card grandi del meccanismo su fondo navy con griglia. Stessi personaggi in ogni video: sono la firma dell'account.
 - **Camera viva**: scene su più piani di profondità (sfondo, personaggio, primo piano sfocato) con parallasse; zoom in e out, panoramiche destra/sinistra, swish rapidi con scia di movimento tra una scena e l'altra, card del meccanismo in leggera rotazione 3D. Titolo e sottotitoli restano fermi sopra la camera, con una sfumatura scura dietro i sottotitoli.
+- **Quello che la voce nomina si vede** (feedback Gabriele): se si parla di nave, a schermo c'è la nave, grande e in movimento. Il commerciale si vede nella sua giornata vera: esce dall'appuntamento, telefona, guida, manda il vocale. Niente scene ripetute uguali: ogni scena aggiunge un momento della routine.
+- **Più profondità**: stile cartoon classico con volume (ombre, luce da un lato), camera che ruota in 3D tra i piani, personaggi che camminano e si muovono. Non realistico.
 - Lo swish è visivo: il suono resta morbido e basso sotto la voce (vedi Tecnica comune).
 - CTA: massimo 2 CTA in qualsiasi finestra di 5 video consecutivi (confermato da Gabriele).
 
