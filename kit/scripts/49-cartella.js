@@ -30,11 +30,11 @@ window.REEL = {
   ],
   scenes: [
     // gancio: il medico senza cartella
-    { set: 'studio', from: 0, to: 4.1, title: 'La riunione commerciale<br><b>senza cartelle</b>', titleAt: 0, orbit: [-6, 4, 3],
+    { set: 'studio', from: 0, to: 4.1, title: 'La riunione<br><b>senza cartelle</b>', titleAt: 0, orbit: [-6, 4, 3],
       cam: [[0, 0, 0, 1.25], [.6, 0, 20, 1.02, 0, 'expo'], [4.1, 20, 30, 1.1]],
       items: [
         { type: 'medico', pose: 'perplesso', x: 500, y: 1020 },
-        { type: 'stamp', txt: '?', color: 'var(--org)', x: 820, y: 640, at: 1.4, scale: 1.4 },
+        { type: 'stamp', txt: '?', color: 'var(--org)', x: 820, y: 900, at: 1.4, scale: 1.4 },
       ] },
     // «cosa le avevo dato l'altra volta?»
     { set: 'studio', from: 4.1, to: 7.9, title: 'Nessuna<br><b>cartella</b>', orbit: [5, -4, 2],
@@ -45,7 +45,7 @@ window.REEL = {
         { type: 'badge', txt: 'Cambieresti medico', color: 'var(--red)', x: 540, y: 820, at: 2.4 },
       ] },
     // lunedì mattina: la riunione commerciale
-    { set: 'ufficio', opt: { giorno: true }, from: 7.9, to: 12.3, title: 'Lunedì<br><b>riunione commerciale</b>', orbit: [-6, 5, 3],
+    { set: 'ufficio', opt: { giorno: true }, from: 7.9, to: 12.3, title: 'Lunedì mattina<br><b>riunione</b>', orbit: [-6, 5, 3],
       cam: [[0, 0, 0, 1.0], [2.2, 0, 20, 1.08], [2.8, 20, 30, 1.22, 0, 'expo'], [4.4, 20, 30, 1.24]],
       items: [
         { type: 'commerciale', pose: 'saluta', x: 170, y: 1080, scale: .7, at: 0, dur: .3 },
@@ -104,9 +104,9 @@ window.REEL = {
     { set: 'navy', from: 40.85, to: 45.15, title: 'Il lunedì<br><b class="g">apri le schede</b>', orbit: [6, -5, 3],
       cam: [[0, 0, 0, 1.0], [2.0, 0, 0, 1.08], [2.6, 0, -20, 1.2, 0, 'expo'], [4.3, 0, -20, 1.22]],
       items: [
-        { type: 'card', head: 'Rossi Spa', av: 'RS', w: 760, x: 560, y: 760, at: .1, turn: 1.4, rows: [{ k: 'Da decidere', v: 'Sconto', chip: 'var(--org)' }] },
+        { type: 'card', head: 'Rossi Spa', av: 'RS', w: 760, x: 560, y: 700, at: .1, turn: 1.4, rows: [{ k: 'Da decidere', v: 'Sconto', chip: 'var(--org)' }] },
         { type: 'card', head: 'Verdi Srl', av: 'VS', w: 760, x: 540, y: 960, at: .5, turn: 1.4, rows: [{ k: 'Da decidere', v: 'Tempi', chip: 'var(--org)' }] },
-        { type: 'card', head: 'Bianchi Srl', av: 'BS', w: 760, x: 520, y: 1160, at: .9, turn: 1.4, rows: [{ k: 'Da decidere', v: 'Demo giovedì', chip: 'var(--grn)' }] },
+        { type: 'card', head: 'Bianchi Srl', av: 'BS', w: 760, x: 520, y: 1200, at: .9, turn: 1.4, rows: [{ k: 'Da decidere', v: 'Demo giovedì', chip: 'var(--grn)' }] },
       ] },
     // chiusura: la domanda
     { set: 'ufficio', opt: { giorno: true }, from: 45.15, to: 51.6, title: 'Quanti minuti<br><b>a ricostruire?</b>', orbit: [-5, 5, 3],

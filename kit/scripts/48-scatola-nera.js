@@ -64,7 +64,7 @@ window.REEL = {
         { type: 'bub', txt: 'Decido <b>a marzo</b>', side: 'r', x: 680, y: 840, at: 3.9, scale: .8 },
       ] },
     // dovrebbe aprire il CRM sul telefono, in un parcheggio
-    { set: 'navy', from: 19.6, to: 27.0, title: 'Dodici campi<br><b>nel parcheggio</b>', orbit: [-6, 6, 3],
+    { set: 'navy', from: 19.6, to: 27.0, title: 'Il CRM<br><b>nel parcheggio</b>', orbit: [-6, 6, 3],
       cam: [[0, 0, 0, 1.22], [.6, 0, 0, 1.0, 0, 'expo'], [4, 0, -20, 1.06], [7.4, 0, -30, 1.12]],
       items: [
         { type: 'card', head: 'Nuova visita', icon: 'doc', x: 540, y: 920, at: .2, stagger: .35, turn: 2.6,

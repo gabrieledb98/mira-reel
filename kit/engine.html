@@ -189,6 +189,8 @@ function commerciale(pose = 'cammina') {
     <path d="M328 350 C392 420 380 340 336 300" stroke="#16325a" stroke-width="46" fill="none" stroke-linecap="round"/>${phone(332, 282, 8)}${handR(336, 306)}`;
   else if (pose === 'saluta') arms = `<g class="ar1"><path d="M172 350 C150 450 150 520 160 600" stroke="#13294a" stroke-width="46" fill="none" stroke-linecap="round"/>${handR(160, 606)}<rect x="110" y="600" width="110" height="80" rx="12" fill="#4a2f1c"/></g>
     <path d="M328 350 C400 380 430 420 452 440" stroke="#16325a" stroke-width="46" fill="none" stroke-linecap="round"/>${handR(456, 444)}`;
+  else if (pose === 'lava') arms = `<path d="M172 350 C150 450 190 520 236 540" stroke="#13294a" stroke-width="46" fill="none" stroke-linecap="round"/><path d="M328 350 C350 450 310 520 270 540" stroke="#16325a" stroke-width="46" fill="none" stroke-linecap="round"/>
+    <g class="pt"><ellipse cx="252" cy="556" rx="96" ry="30" fill="#f4f7fb" stroke="#c3cfdc" stroke-width="6"/><ellipse cx="252" cy="552" rx="54" ry="14" fill="#dfe6ee"/></g>${handR(232, 548)}${handR(274, 548)}`;
   else arms = `<g class="ar1"><path d="M172 350 C160 450 160 520 166 600" stroke="#13294a" stroke-width="46" fill="none" stroke-linecap="round"/>${handR(166, 606)}<rect x="116" y="600" width="110" height="80" rx="12" fill="#4a2f1c"/><rect x="152" y="588" width="38" height="16" rx="6" fill="#2e1d11"/></g>
     <g class="ar2"><path d="M328 350 C340 450 340 520 334 600" stroke="#16325a" stroke-width="46" fill="none" stroke-linecap="round"/>${handR(334, 606)}</g>`;
   const mouth = pose === 'vocale' ? '<ellipse cx="262" cy="248" rx="12" ry="9" fill="#2b2b33"/>' : '<path d="M240 244 q18 14 36 0" stroke="#2b2b33" stroke-width="6" fill="none" stroke-linecap="round"/>';
@@ -252,6 +254,17 @@ function orologio() {
   return `<svg width="420" height="420" viewBox="0 0 420 420"><circle cx="210" cy="210" r="196" fill="#0b1b33"/><circle cx="210" cy="210" r="172" fill="#f7f9fc"/>
     ${Array.from({ length: 12 }, (_, i) => `<rect x="204" y="52" width="12" height="${i % 3 ? 22 : 38}" rx="5" fill="#0b1b33" transform="rotate(${i * 30} 210 210)"/>`).join('')}
     <rect class="hh" x="202" y="110" width="16" height="108" rx="8" fill="#0b1b33"/><rect class="mm" x="205" y="70" width="10" height="148" rx="5" fill="#FF5E1A"/><circle cx="210" cy="210" r="16" fill="#0b1b33"/></svg>`;
+}
+
+// Chef: il commerciale con giacca bianca e cappello da cuoco (pose come il commerciale, più 'lava').
+function chef(pose = 'lava') {
+  return commerciale(pose).replace(/<rect x="1[01]\d" y="600" width="110" height="80" rx="12" fill="#4a2f1c"\/>/g, '').replace('url(#gJk)', 'url(#gCm)').replace(/#13294a/g, '#dfe6ee').replace(/#16325a/g, '#eef2f7').replace(/fill="#16243d"/g, 'fill="#4a5568"')
+    .replace('<path d="M243 318 L257 318 L263 430 L250 452 L237 430 Z" fill="#FF5E1A"/>', '<circle cx="232" cy="420" r="9" fill="#9fb0c4"/><circle cx="232" cy="480" r="9" fill="#9fb0c4"/><circle cx="268" cy="420" r="9" fill="#9fb0c4"/><circle cx="268" cy="480" r="9" fill="#9fb0c4"/><path d="M200 312 h100 l-10 30 h-80z" fill="#FF5E1A"/>')
+    .replace('<circle cx="228" cy="212" r="7"', '<rect x="186" y="128" width="128" height="52" rx="10" fill="#f7f9fc"/><circle cx="200" cy="96" r="44" fill="#ffffff"/><circle cx="250" cy="76" r="52" fill="#ffffff"/><circle cx="300" cy="96" r="44" fill="#ffffff"/><rect x="186" y="150" width="128" height="30" fill="#e3e8ef"/><circle cx="228" cy="212" r="7"');
+}
+// Pila di piatti: pila = [n0, n1, t0, t1] cresce da n0 a n1 piatti tra t0 e t1 (secondi di scena).
+function piatti() {
+  return `<svg width="420" height="700" viewBox="0 0 420 700" style="overflow:visible"><ellipse cx="210" cy="690" rx="200" ry="20" fill="#00000055"/>${Array.from({ length: 22 }, (_, i) => `<g class="pp" transform="translate(${(i * 37) % 11 - 5} ${-i * 30})"><ellipse cx="210" cy="660" rx="180" ry="34" fill="#c3cfdc"/><ellipse cx="210" cy="652" rx="180" ry="32" fill="#f7f9fc"/><ellipse cx="210" cy="652" rx="104" ry="17" fill="#e3e8ef"/><ellipse cx="${150 + (i * 53) % 110}" cy="654" rx="22" ry="7" fill="#c98a52" opacity=".55"/></g>`).join('')}</svg>`;
 }
 
 // Tazzina di caffè: cool = [inizio, fine] in secondi di scena, da fumante (0) a fredda (1); hot:true resta calda.
@@ -390,6 +403,41 @@ const SETS = {
     { d: .6, html: `<div class="a" style="left:-900px;top:1180px;width:2880px;height:1000px;background:linear-gradient(180deg,#d9e2ea,#aebccb)"></div>` },
     { d: 1.8, html: `<div class="a" style="left:-200px;top:1350px;width:560px;height:300px;border-radius:30px;background:#7fb0a2;filter:blur(12px)"></div><div class="a" style="left:820px;top:1300px;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,#ffffffaa,transparent 70%);filter:blur(16px)"></div>` },
   ],
+  // cantiere: cielo, gru con il gancio che oscilla, palazzo a metà con impalcature, recinzione e cartello (opt.cartello)
+  cantiere: o => [
+    { d: .2, html: `
+      <div class="a" style="left:-900px;top:-500px;width:2880px;height:1900px;background:linear-gradient(180deg,${o.sera ? '#1c4a80,#5f86b8 60%,#ffab6b' : '#4f8fd3,#bcdaf5'})"></div>
+      <svg class="a" style="left:-900px;top:820px" width="2880" height="500" viewBox="0 0 2880 500"><path d="M0 500 V260 h220 v-100 h180 v140 h160 V180 h200 v140 h140 v-60 h220 v240 h180 V220 h220 v120 h160 v-120 h220 v380Z" fill="${o.sera ? '#2d4f7c' : '#a9c3de'}"/></svg>` },
+    { d: .55, html: `
+      <div class="a" style="left:160px;top:560px;width:620px;height:760px;background:linear-gradient(90deg,#cfd6df,#9aa6b4)"></div>
+      <div class="a" style="left:160px;top:560px;width:620px;height:760px;background:repeating-linear-gradient(0deg,transparent 0 140px,#6b7787 140px 156px),repeating-linear-gradient(90deg,transparent 0 140px,#6b7787 140px 152px)"></div>
+      <div class="a" style="left:180px;top:720px;width:580px;height:600px;background:repeating-linear-gradient(90deg,#2b3f58 0 90px,transparent 90px 156px);opacity:.55"></div>
+      <div class="a" style="left:130px;top:430px;width:680px;height:890px;background:repeating-linear-gradient(0deg,transparent 0 146px,#e0a030 146px 154px),repeating-linear-gradient(90deg,transparent 0 166px,#e0a030 166px 174px)"></div>
+      <div class="a" style="left:880px;top:120px;width:40px;height:1200px;background:repeating-linear-gradient(45deg,#f2b632 0 18px,#c98a10 18px 26px)"></div>
+      <div class="a" style="left:-200px;top:110px;width:1300px;height:36px;background:repeating-linear-gradient(45deg,#f2b632 0 18px,#c98a10 18px 26px)"></div>
+      <div class="a" style="left:1000px;top:146px;width:120px;height:80px;background:#5a6b80"></div>
+      <div class="a hk" style="left:300px;top:146px;width:6px;height:360px;background:#2b3a4f;transform-origin:3px 0"><div style="position:absolute;left:-30px;top:350px;width:66px;height:40px;border-radius:0 0 30px 30px;border:8px solid #2b3a4f;border-top:0"></div></div>
+      <div class="a" style="left:-900px;top:1300px;width:2880px;height:900px;background:linear-gradient(180deg,#a68a6a,#7c6448)"></div>`,
+      move: (n, t) => { n.querySelector('.hk').style.transform = `rotate(${Math.sin(t * 1.4) * 6}deg)`; } },
+    { d: 1, html: `
+      <div class="a" style="left:-900px;top:1180px;width:2880px;height:220px;background:repeating-linear-gradient(90deg,#e9eef5 0 10px,transparent 10px 60px),linear-gradient(180deg,transparent 0 40px,#e9eef5 40px 52px,transparent 52px 160px,#e9eef5 160px 172px,transparent 172px)"></div>
+      ${o.cartello ? `<div class="a" style="left:300px;top:1040px;width:480px;height:300px;border-radius:14px;background:#f7f9fc;border:10px solid #0b1b33;box-shadow:0 26px 50px #00000055;text-align:center;font:800 40px/1.25 Poppins;color:#0b1b33;padding-top:40px">FINE LAVORI<br><span style="font-size:76px;color:#FF5E1A">${o.cartello}</span></div><div class="a" style="left:400px;top:1340px;width:20px;height:200px;background:#0b1b33;box-shadow:260px 0 #0b1b33"></div>` : ''}` },
+    { d: 1.8, html: `<svg class="a" style="left:-240px;top:1300px;filter:blur(10px)" width="560" height="700" viewBox="0 0 560 700"><path d="M280 40 L520 640 H40Z" fill="#FF5E1A"/><path d="M200 240 h160 l30 90 h-220z M140 400 h280 l30 90 h-340z" fill="#fff"/></svg>` },
+  ],
+  // cucina del ristorante: piastrelle bianche, cappa d'acciaio, mensola con pentole, piano in acciaio, pentola fumante sfocata davanti
+  cucina: o => [
+    { d: .2, html: `
+      <div class="a" style="left:-900px;top:-500px;width:2880px;height:1900px;background:#dfe6ee;background-image:repeating-linear-gradient(0deg,#c3cfdc 0 4px,transparent 4px 90px),repeating-linear-gradient(90deg,#c3cfdc 0 4px,transparent 4px 90px)"></div>
+      <div class="a" style="left:-900px;top:-500px;width:2880px;height:1900px;background:linear-gradient(180deg,${o.sera ? '#0b1b33cc,#0b1b3388' : '#00000022,#00000000'})"></div>
+      <div class="a" style="left:180px;top:250px;width:720px;height:260px;clip-path:polygon(12% 0,88% 0,100% 100%,0 100%);background:linear-gradient(90deg,#8d99a8,#e3e8ef 45%,#8d99a8)"></div>
+      <div class="a" style="left:-200px;top:640px;width:1480px;height:24px;background:#6b7787"></div>
+      ${[0, 1, 2, 3].map(i => `<div class="a" style="left:${-60 + i * 330}px;top:${560 - i % 2 * 20}px;width:${150 + i % 2 * 40}px;height:${80 + i % 2 * 20}px;border-radius:0 0 30px 30px;background:linear-gradient(90deg,#6b7787,#c3cfdc,#6b7787)"></div>`).join('')}` },
+    { d: .6, html: `<div class="a" style="left:-900px;top:1180px;width:2880px;height:1000px;background:linear-gradient(180deg,#c3cfdc,#8d99a8 8%,#5a6676)"></div><div class="a" style="left:-900px;top:1180px;width:2880px;height:12px;background:#eef2f7"></div>` },
+    { d: 1.8, html: `
+      <svg class="a" style="left:640px;top:1260px;filter:blur(10px)" width="560" height="560" viewBox="0 0 560 560"><path d="M60 160 h440 v220 c0 60 -40 100 -100 100 h-240 c-60 0 -100 -40 -100 -100z" fill="#5a6676"/><rect x="40" y="140" width="480" height="40" rx="18" fill="#8d99a8"/></svg>
+      <div class="a fl" style="left:720px;top:1640px;width:400px;height:160px;border-radius:50%;background:radial-gradient(ellipse,#ffd36b,#FF5E1A 50%,transparent 70%);filter:blur(14px)"></div>`,
+      move: (n, t) => { n.querySelector('.fl').style.opacity = (.7 + .3 * Math.sin(t * 9)).toFixed(2); } },
+  ],
   navy: o => [
     { d: .3, html: `
       <div class="a" style="left:-700px;top:-500px;width:2480px;height:2900px;background:radial-gradient(70% 50% at 50% 40%,#0f3d72,#061a36 70%)"></div>
@@ -429,10 +477,12 @@ const BUILD = {
   scatola: it => { const n = el(scatola()); n._gl = n.querySelector('.gl'); n._wb = [...n.querySelectorAll('.wb')]; return n; },
   medico: it => el(medico(it.pose)),
   orologio: it => { const n = el(orologio()); n._hh = n.querySelector('.hh'); n._mm = n.querySelector('.mm'); return n; },
+  chef: it => { const n = el(chef(it.pose)); n._lg = [...n.querySelectorAll('.lg1,.lg2')]; n._ar = [...n.querySelectorAll('.ar1,.ar2')]; n._pt = n.querySelector('.pt'); return n; },
+  piatti: it => { const n = el(piatti()); n._pp = [...n.querySelectorAll('.pp')]; return n; },
   txt: it => el(`<div class="txt" style="width:${it.w || 900}px;${it.style || ''}">${it.txt}</div>`),
 };
 // entrata di default per tipo
-const FX = { medico: 'fade', orologio: 'pop', scatola: 'drop', tazza: 'fade', giorni: 'pop', radar: 'pop', titolare: 'fade', commerciale: 'fade', nave: 'fade', auto: 'drive', card: 'card3d', stamp: 'slam', bub: 'pop', badge: 'pop', voice: 'pop', alert: 'drop', icon: 'pop', txt: 'up' };
+const FX = { chef: 'fade', piatti: 'fade', medico: 'fade', orologio: 'pop', scatola: 'drop', tazza: 'fade', giorni: 'pop', radar: 'pop', titolare: 'fade', commerciale: 'fade', nave: 'fade', auto: 'drive', card: 'card3d', stamp: 'slam', bub: 'pop', badge: 'pop', voice: 'pop', alert: 'drop', icon: 'pop', txt: 'up' };
 
 // ---------- costruzione ----------
 const R = window.REEL, cam = document.getElementById('cam');
@@ -511,7 +561,7 @@ function animItem(it, n, lt, sdur) {
   // cammino: walk = [x di partenza, x di arrivo], in wdur secondi da "at"
   let swing = 0;
   if (it.walk) { const wd = it.wdur || 2, wa = clamp((lt - at) / wd); dx += (it.walk[0] + (it.walk[1] - it.walk[0]) * E.io(wa)) - x; if (wa > 0 && wa < 1) { swing = Math.sin(lt * 9) * 24; dy += -Math.abs(Math.sin(lt * 9)) * 10; } }
-  if (it.type === 'titolare' || it.type === 'commerciale') extra += ` scaleY(${1 + Math.sin(lt * 2.2) * .008})`;
+  if (it.type === 'titolare' || it.type === 'commerciale' || it.type === 'chef') extra += ` scaleY(${1 + Math.sin(lt * 2.2) * .008})`;
   if (it.type === 'nave') { r += Math.sin(lt * 1.3) * 1.6; dy += Math.sin(lt * 1.05) * 12; dx += (it.sail || 0) * lt; }
   n.style.opacity = op;
   n.style.transform = `translate(${x + dx}px,${y + dy}px) translate(-50%,-50%) rotate(${r}deg) scale(${s * sc})${flip}${extra}`;
@@ -530,6 +580,8 @@ function animItem(it, n, lt, sdur) {
   // movimenti interni
   if (n._wh) n._wh.forEach(w => w.style.transform = `rotate(${lt * 360 * (lt - at < (it.drive || 1.4) ? 1.5 : .2)}deg)`);
   if (n._hh) { const o = it.ore || [9, 11], h = o[0] + (o[1] - o[0]) * clamp((lt - at - .3) / (it.odur || 3)); n._hh.setAttribute('transform', `rotate(${h * 30} 210 210)`); n._mm.setAttribute('transform', `rotate(${h * 360} 210 210)`); }
+  if (n._pp) { const p = it.pila || [6, 6, 0, 1], k = Math.round(p[0] + (p[1] - p[0]) * clamp((lt - p[2]) / (p[3] - p[2]))); n._pp.forEach((g, i) => g.style.display = i < k ? '' : 'none'); }
+  if (n._pt) n._pt.setAttribute('transform', `rotate(${Math.sin(lt * 5) * 8} 252 556)`);
   if (n._wb) n._wb.forEach((b, i) => { const h = 20 + 80 * Math.abs(Math.sin(lt * 6 + i * .9)); b.setAttribute('height', h.toFixed(0)); b.setAttribute('y', (265 - h / 2).toFixed(0)); });
   if (n._bars) n._bars.forEach((b, i) => b.style.transform = `scaleY(${.45 + .55 * Math.abs(Math.sin(lt * 7 + i * .7))})`);
   if (n._rows) n._rows.forEach((rw, i) => { const ra = clamp((lt - at - .5 - i * (it.stagger ?? .35)) / .35); rw.style.opacity = ra; rw.style.transform = `translateX(${50 * (1 - E.out(ra))}px)`; });
