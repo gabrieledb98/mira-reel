@@ -1,5 +1,5 @@
 // Esporta un copione in MP4 1080×1920 a 30 fps.
-// Uso: node render.js scripts/NN-slug.js ../video/NN-slug.mp4 [voce.wav|mp3] [suoni.wav|mp3]
+// Uso: [ENGINE=scena.html] node render.js scripts/NN-slug.js ../video/NN-slug.mp4 [voce.wav|mp3] [suoni.wav|mp3]
 // La voce sta in primo piano; i suoni (swish, musica) vanno a -20 dB sotto la voce.
 const { chromium } = require('playwright');
 const { spawn } = require('child_process');
@@ -10,7 +10,7 @@ const path = require('path');
   const out = path.resolve(outArg), fps = 30;
   const b = await chromium.launch();
   const p = await b.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
-  await p.goto('file://' + __dirname + '/engine.html?s=' + encodeURIComponent(script));
+  await p.goto('file://' + __dirname + '/' + (process.env.ENGINE || 'engine.html') + '?s=' + encodeURIComponent(script));
   await p.evaluate(() => document.fonts.ready);
   const dur = await p.evaluate(() => window.DUR);
   const args = ['-v', 'error', '-y', '-f', 'image2pipe', '-framerate', '' + fps, '-i', '-'];
