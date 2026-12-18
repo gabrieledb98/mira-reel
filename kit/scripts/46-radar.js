@@ -58,7 +58,7 @@ window.REEL = {
       cam: [[0, 0, 0, 1.3], [.5, 0, 0, 1.0, 0, 'expo'], [3.2, 160, 60, 1.18], [5.6, -80, 40, 1.1], [7.9, -80, 60, 1.22]],
       items: [
         { type: 'titolare', pose: 'perplesso', x: 500, y: 1020 },
-        { type: 'badge', txt: 'CRM · ultimo agg. 3 sett. fa', x: 700, y: 760, at: 1.6 },
+        { type: 'badge', txt: 'CRM · ultimo agg. 3 sett. fa', x: 540, y: 760, at: 1.6 },
         { type: 'bub', txt: 'ore <b>21:40</b>…', x: 300, y: 640, at: 5.4 },
       ] },
     // non è colpa del commerciale: il suo lavoro è vendere
