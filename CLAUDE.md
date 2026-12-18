@@ -88,7 +88,7 @@ Si comunica il giudizio commerciale e il processo su misura, non l'informazione 
 - **Più profondità**: stile cartoon classico con volume (ombre, luce da un lato), camera che ruota in 3D tra i piani, personaggi che camminano e si muovono. Non realistico.
 - **Cambi scena dinamici** (feedback Gabriele, dal 47 in poi): ogni cambio scena ha un movimento deciso, alternando zoom in, zoom out, spostamento a destra e a sinistra, come nei reel virali del momento. Mai due cambi uguali di fila.
 - Lo swish è visivo: il suono resta morbido e basso sotto la voce (vedi Tecnica comune).
-- CTA: massimo 2 CTA in qualsiasi finestra di 5 video consecutivi (confermato da Gabriele).
+- **CTA** (aggiornato da Gabriele, sostituisce il limite di 2 ogni 5 per la linea A): la CTA può esserci in ogni video. Si riusano sempre le stesse poche parole chiave, senza inventarne una nuova a video. Si chiede solo di commentare, mai di scrivere in DM. Chi commenta riceve la pagina che spiega il sistema. Ogni parola chiave in uso deve stare nel trigger del workflow GHL dei commenti prima che il post esca.
 - **Caption** (feedback Gabriele): niente riferimenti alla metafora (nave, pizza, treno…), così Instagram non la indicizza sul pubblico sbagliato. Parla solo di azienda B2B, con le parole chiave del pubblico: titolare, imprenditore, commerciali, agenti, rete vendita, trattative, preventivi, follow-up, CRM, pipeline, clienti B2B, vendite. Le stesse parole chiave vanno negli hashtag.
 
 ### Metriche
