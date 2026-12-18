@@ -88,6 +88,7 @@ const DEFS = `
 <linearGradient id="jk" x1="0" x2="1"><stop offset="0" stop-color="#2f5d98"/><stop offset=".55" stop-color="#1b3c6b"/><stop offset="1" stop-color="#0d2142"/></linearGradient>
 <linearGradient id="sh" x1="0" x2="1"><stop offset="0" stop-color="#4a83c6"/><stop offset=".6" stop-color="#2463a3"/><stop offset="1" stop-color="#174677"/></linearGradient>
 <linearGradient id="bz" x1="0" x2="1"><stop offset="0" stop-color="#8d6fb8"/><stop offset=".6" stop-color="#6a4f96"/><stop offset="1" stop-color="#4b356f"/></linearGradient>
+<linearGradient id="coat" x1="0" x2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#e9eef4"/><stop offset="1" stop-color="#bfc9d5"/></linearGradient>
 <linearGradient id="ap" x1="0" x2="1"><stop offset="0" stop-color="#e8d6bf"/><stop offset="1" stop-color="#bfa383"/></linearGradient>
 <linearGradient id="chrome" x1="0" x2="1"><stop offset="0" stop-color="#f4f7fb"/><stop offset=".35" stop-color="#c3ccd8"/><stop offset=".5" stop-color="#ffffff"/><stop offset=".8" stop-color="#8e9aab"/><stop offset="1" stop-color="#5d6878"/></linearGradient>
 <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9774a"/><stop offset="1" stop-color="#7c4a2a"/></linearGradient>
@@ -121,6 +122,8 @@ const LOOK = {
   tit: { top: 'url(#sh)', topD: '#174677', arm: '#2463a3', armB: '#174677', pant: '#2a3444', pantB: '#1b2230', shoe: '#3a2618', hair: '#2b2b33', tie: null, shirt: null, collar: '#e8f1fb' },
   com: { top: 'url(#jk)', topD: '#0d2142', arm: '#1d3f70', armB: '#11284b', pant: '#16243d', pantB: '#0e1829', shoe: '#0b1220', hair: '#3b2a1e', tie: '#FF5E1A', shirt: '#ffffff' },
   cli: { top: 'url(#bz)', topD: '#4b356f', arm: '#6a4f96', armB: '#4b356f', pant: '#2c2a3a', pantB: '#1e1c29', shoe: '#1b1b22', hair: '#7a4a2a', tie: null, shirt: '#f5efe6', bun: true },
+  doc: { top: 'url(#coat)', topD: '#b9c3cf', arm: '#eef2f6', armB: '#c9d2dc', pant: '#3a4658', pantB: '#2a3444', shoe: '#2a2a2a', hair: '#9aa3ad', tie: '#2463a3', shirt: '#cfe3f7', steth: true },
+  chef: { top: 'url(#coat)', topD: '#b9c3cf', arm: '#eef2f6', armB: '#c9d2dc', pant: '#2a2a33', pantB: '#1d1d24', shoe: '#1b1b22', hair: '#3b2a1e', tie: null, shirt: null, hat: 'toque', buttons: true },
   cl2: { top: 'url(#ap)', topD: '#8c7457', arm: '#bfa383', armB: '#8c7457', pant: '#4b4f5a', pantB: '#373a43', shoe: '#2a2a2a', hair: '#9aa3ad', tie: null, shirt: '#ffffff' },
 };
 // pose base; ogni campo si può sovrascrivere
@@ -165,6 +168,8 @@ function person(who, x, y, s = 1, f = 1, p = {}, hold = {}) {
   if (L.shirt) o += `<path d="M-34 ${neckY + 8} L0 ${neckY + 120} L34 ${neckY + 8}Z" fill="${L.shirt}"/>`;
   if (L.tie) o += `<path d="M-10 ${neckY + 22} L10 ${neckY + 22} L18 ${neckY + 130} L0 ${neckY + 150} L-18 ${neckY + 130}Z" fill="${L.tie}"/>`;
   if (L.collar) o += `<path d="M-40 ${neckY + 6} L-6 ${neckY + 46} L-14 ${neckY + 4}Z M40 ${neckY + 6} L6 ${neckY + 46} L14 ${neckY + 4}Z" fill="${L.collar}"/><circle cx="0" cy="${neckY + 90}" r="5" fill="#cfe0f3"/><circle cx="0" cy="${neckY + 150}" r="5" fill="#cfe0f3"/>`;
+  if (L.steth) o += `<path d="M-40 ${neckY + 10} C-60 ${neckY + 140} 40 ${neckY + 160} 30 ${neckY + 60}" stroke="#2b2b33" stroke-width="8" fill="none"/><circle cx="30" cy="${neckY + 60}" r="16" fill="#9aa6b6" stroke="#2b2b33" stroke-width="5"/>`;
+  if (L.buttons) o += [0, 1, 2].map(i => `<circle cx="-26" cy="${neckY + 70 + i * 70}" r="9" fill="#9aa6b6"/><circle cx="26" cy="${neckY + 70 + i * 70}" r="9" fill="#9aa6b6"/>`).join('') + `<path d="M-50 ${neckY + 6} L0 ${neckY + 40} L50 ${neckY + 6}" stroke="#c9d2dc" stroke-width="10" fill="none"/>`;
   if (who === 'com') o += `<path d="M-34 ${neckY + 8} L-58 ${neckY + 120} L-6 ${neckY + 175}Z M34 ${neckY + 8} L58 ${neckY + 120} L6 ${neckY + 175}Z" fill="#14325c"/>`;
   o += `<path d="M70 ${neckY + 40} C104 ${neckY + 120} 108 ${hipY - 40} 100 ${hipY + 18}" stroke="#000" stroke-opacity=".16" stroke-width="22" fill="none"/>`;
   // collo e testa
@@ -187,6 +192,7 @@ function head(L, x, y, P) {
   if (L.bun) o += `<path d="M-88 -6 C-92 -70 -46 -98 4 -96 C52 -94 88 -64 86 -14 C70 -46 30 -62 -6 -60 C-40 -58 -70 -40 -88 -6Z" fill="${L.hair}"/>`;
   else if (L.hair === '#9aa3ad') o += `<path d="M-88 -4 C-90 -60 -50 -94 0 -94 C54 -94 90 -62 88 -10 C76 -40 50 -56 20 -56 C-10 -56 -60 -40 -88 -4Z" fill="${L.hair}"/>`;
   else o += `<path d="M-90 -2 C-96 -72 -40 -104 10 -100 C62 -96 96 -60 86 -10 C66 -46 26 -64 -12 -58 C-48 -52 -74 -30 -90 -2Z" fill="${L.hair}"/><path d="M-40 -80 C-10 -96 40 -92 66 -64" stroke="#ffffff" stroke-opacity=".12" stroke-width="10" fill="none" stroke-linecap="round"/>`;
+  if (L.hat === 'toque') o += `<path d="M-80 -60 L-70 -150 C-120 -170 -110 -250 -50 -240 C-40 -300 50 -300 60 -240 C120 -250 130 -170 76 -150 L80 -60Z" fill="url(#coat)"/><rect x="-84" y="-90" width="168" height="40" rx="10" fill="#e3e9f0"/>`;
   // occhi (guardano verso look)
   const ex = lk[0] * 7, ey = lk[1] * 6;
   for (const cx of [10, 52]) {
@@ -279,7 +285,7 @@ function navyCard(x, y, w, h, rot, inner) {
 
 // ───────── costruzione e render ─────────
 const P = new URLSearchParams(location.search);
-document.write('<script src="' + (P.get('s') || 'scene/47-caffe.js') + '"><\/script>');
+document.write('<script src="scene/_lib.js"><\/script><script src="' + (P.get('s') || 'scene/47-caffe.js') + '"><\/script>');
 </script>
 <script>
 const R = window.REEL, SC = R.scenes.map((s, i) => ({ ...s, i }));
