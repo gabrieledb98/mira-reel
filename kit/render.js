@@ -16,18 +16,22 @@ const path = require('path');
   const args = ['-v', 'error', '-y', '-f', 'image2pipe', '-framerate', '' + fps, '-i', '-'];
   if (voce) args.push('-i', path.resolve(voce));
   if (suoni) args.push('-i', path.resolve(suoni));
-  if (voce && suoni) args.push('-filter_complex', '[2:a]volume=-20dB[s];[1:a][s]amix=inputs=2:duration=first:normalize=0[a]', '-map', '0:v', '-map', '[a]');
-  else if (voce || suoni) args.push('-map', '0:v', '-map', '1:a');
+  if (voce && suoni) args.push('-filter_complex', '[2:a]volume=-20dB[s];[1:a][s]amix=inputs=2:duration=first:normalize=0,apad[a]', '-map', '0:v', '-map', '[a]');
+  else if (voce || suoni) args.push('-filter_complex', '[1:a]apad[a]', '-map', '0:v', '-map', '[a]');
   if (voce || suoni) args.push('-c:a', 'aac', '-b:a', '192k', '-shortest');
   args.push('-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '19', '-preset', 'medium', '-movflags', '+faststart', out);
   const ff = spawn('ffmpeg', args, { stdio: ['pipe', 'inherit', 'inherit'] });
+  // apad + -shortest: la durata la decide il copione (DUR), l'audio si allunga col silenzio.
+  // Se ffmpeg esce prima del tempo, il ciclo si ferma invece di aspettare un drain che non arriva.
+  let chiuso = false; ff.on('close', () => { chiuso = true; }); ff.stdin.on('error', () => {});
   const n = Math.round(dur * fps);
-  for (let i = 0; i < n; i++) {
+  for (let i = 0; i < n && !chiuso; i++) {
     await p.evaluate(t => render(t), i / fps);
     const buf = await p.screenshot({ type: 'jpeg', quality: 92 });
-    if (!ff.stdin.write(buf)) await new Promise(r => ff.stdin.once('drain', r));
+    if (!ff.stdin.write(buf)) await new Promise(r => { ff.stdin.once('drain', r); ff.once('close', r); });
     if (i % 90 === 0) process.stdout.write(`\r${Math.round(i / n * 100)}%`);
   }
-  ff.stdin.end(); await new Promise(r => ff.on('close', r)); await b.close();
+  ff.stdin.end(); if (!chiuso) await new Promise(r => ff.on('close', r)); await b.close();
+  if (ff.exitCode) { console.error('\rffmpeg uscito con codice ' + ff.exitCode); process.exit(1); }
   console.log('\rfatto: ' + out);
 })();

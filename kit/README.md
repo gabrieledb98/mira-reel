@@ -31,7 +31,7 @@ window.REEL = {
     ...words('nessuno ha *aggiornato* / il CRM', 1.6, 3.4),
   ],                                        // con la voce vera: tempi dalla trascrizione, [{t, w, k, br, g}]
   scenes: [{
-    set: 'ufficio',                         // ufficio (opt.giorno) · strada (opt.ferma) · navy (opt.blob1, opt.blob2)
+    set: 'ufficio',                         // ufficio (opt.giorno) · strada (opt.ferma) · mare (opt.nebbia) · navy (opt.blob1, opt.blob2)
     from: 0, to: 3.7,                       // scene contigue
     cut: 'swish',                           // entrata: swish (default) · swishV · hard. dir: 1 o -1
     title: 'Sai a che punto<br><b>sono i preventivi?</b>',   // titolo fisso in alto; <b class="g"> = verde
@@ -44,7 +44,7 @@ window.REEL = {
 };
 ```
 
-Elementi: `titolare`, `auto` (commerciale in macchina), `bub`, `badge`, `voice`, `card` (rows, tag), `alert`, `stamp`, `icon`, `txt`.
+Elementi: `titolare`, `auto` (commerciale in macchina), `bub`, `badge`, `voice` (len = durata scritta, es. '0:48'), `card` (rows, tag), `alert`, `stamp`, `icon`, `radar` (on, size, dots [{x, y, at, c, label}]), `txt`. `dur` su un elemento è la durata dell'entrata, non un'etichetta.
 
 ## Ritmo
 
